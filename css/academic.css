@@ -1,7 +1,7 @@
 :root { color-scheme: light; --ink: #263a49; --muted: #526575; --accent: #1d5679; --line: #e3e9ed; }
 * { box-sizing: border-box; -webkit-text-size-adjust: 100%; }
 html { scroll-behavior: auto; scroll-padding-top: 24px; }
-body { color: var(--ink); font-family: Georgia, 'Times New Roman', 'PingFang SC', 'Microsoft YaHei', sans-serif; line-height: 1.75; scroll-behavior: auto; }
+body { color: var(--ink); font-family: 'Times New Roman', Times, 'Liberation Serif', 'PingFang SC', 'Microsoft YaHei', serif; line-height: 1.75; scroll-behavior: auto; }
 a, span, .btn { font-family: inherit; }
 a { text-underline-offset: 3px; }
 a:focus-visible, summary:focus-visible { outline: 3px solid #c78632; outline-offset: 4px; }
@@ -47,7 +47,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid #c78632; outline-off
 .page-toc a { color: var(--accent); text-decoration: none; }
 .page-toc li { margin: 5px 0; }
 .back-to-top { position: fixed; right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 30; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #c8d6df; border-radius: 50%; color: var(--accent); background: #fff; text-decoration: none; }
-#page_footer { float: none; height: auto; min-height: 100px; background: #f6f8f9; border-top: 1px solid var(--line); color: var(--muted); }
+#page_footer { float: none; height: auto; min-height: 0; background: #f6f8f9; border-top: 1px solid var(--line); color: var(--muted); }
 .footer_wrap { max-width: 1140px; margin: auto; padding: 24px; font-size: 1.3rem; }
 #page_footer a { color: var(--muted); }
 .icp-info { margin-top: 8px; }
