@@ -2,27 +2,62 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
  <id>https://zengwu.cc/more/en/</id><title>Wu Zeng, PhD · Research notes</title>
  <link rel="self" href="https://zengwu.cc/more/en/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/en/"/>
- <updated>2026-12-27T00:00:00+08:00</updated>
+ <updated>2026-12-28T00:00:00+08:00</updated>
  <author><name>Wu Zeng, PhD</name><uri>https://zengwu.cc/more/en/about.html</uri></author>
  <entry>
+ <id>https://zengwu.cc/more/en/note-model.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/en/note-model.html"/>
+ <title>One second at model scale</title><category term="Engineering"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>A one-metre model passes the camera in a second. How long should that shot last on screen to give the impression of a hundred-metre ship?</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/en/note-agreement.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/en/note-agreement.html"/>
+ <title>A two-degree offset</title><category term="Measurement"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>Add 2 °C to one column of twenty simulated readings and the correlation stays at 0.9999. Would you swap the instruments?</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/en/note-rotor.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/en/note-rotor.html"/>
+ <title>Eight frames, two motions</title><category term="Mechanics &amp; imaging"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>At eight frames per second, seven turns clockwise look just like one turn anticlockwise. What changes at nine frames per second?</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/en/note-daybreak.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/en/note-daybreak.html"/>
+ <title>Dalian at 5:30 a.m.</title><category term="City notebook"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>At half past five on 1 September 2021, the sun had been up for eight minutes in Dalian. In Beijing there were still twelve minutes to go.</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/en/note-pause.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/en/note-pause.html"/>
+ <title>Five seconds after a question</title><category term="Teaching"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>Suppose a sheet of A4 paper were enlarged until it was a metre thick. How far would you have to walk to reach the other end?</summary>
+ </entry>
+<entry>
  <id>https://zengwu.cc/more/en/note-device.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/en/note-device.html"/>
  <title>Actuation and integration in microfluidic systems</title><category term="Instrument design"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
  <summary>If a finger can drive a chip, what is the instrument for?</summary>
  </entry>
 <entry>
  <id>https://zengwu.cc/more/en/note-context.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/en/note-context.html"/>
  <title>What space does an air sample represent?</title><category term="Environmental monitoring"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
  <summary>Two readings could come from one room at different times or from two rooms at the same time. How much can we infer from the same pair of points?</summary>
  </entry>
 <entry>
  <id>https://zengwu.cc/more/en/note-ballast.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/en/note-ballast.html"/>
  <title>From marine engineering to microfluidics</title><category term="Personal essay"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
- <summary>At the opening ceremony for new students at Tsinghua’s School of Medicine in 2026, I spoke about a laboratory in Dalian.</summary>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>When did I change fields? My admission letter and a paper on microalgae give different answers.</summary>
  </entry>
 </feed>

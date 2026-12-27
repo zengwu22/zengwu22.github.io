@@ -59,6 +59,13 @@ if(inventory){
    for(const opt of options)opt.setAttribute('aria-pressed',String(opt.dataset.show===choice));
    qs('[data-empty]',inventory).hidden=!!count;
    notice(zh?`共 ${count} 条记录`:`${count} ${count===1?'record':'records'}`);
+   if(inventory.dataset.inventory==='notes'&&['http:','https:'].includes(location.protocol)){
+    const nav=new URL(location.href);
+    if(choice==='all')nav.searchParams.delete('show');else nav.searchParams.set('show',choice);
+    if(searchString)nav.searchParams.set('q',searchString);else nav.searchParams.delete('q');
+    if(nav.hash&&document.getElementById(nav.hash.slice(1))?.closest('[hidden]'))nav.hash='';
+    if(nav.href!==location.href)history.replaceState(history.state,'',nav.href);
+   }
    preservePlace();
  }
  search?.addEventListener('input',apply);
@@ -91,7 +98,37 @@ for(const btn of all('[data-copy]')){
    if(success)cleanup=setTimeout(()=>{status.textContent=''},2600);
  });
 }
-// An explicit footnote or deep link takes precedence over the current scroll position.
+// Keep an anchored paragraph, figure or source in view when changing language.
+function readingTarget(){
+ const head=qs('.top');
+ const offset=getComputedStyle(head).position==='sticky'?Math.max(0,head.getBoundingClientRect().bottom):0;
+ const marks=all('.prose p[id], .prose section[id] h2,.prose figure[id],.evidence[id],.footnotes li[id]');
+ let best=null,dist=Infinity;
+ for(const el of marks){
+  const r=el.getBoundingClientRect();
+  const line=Math.max(offset+25,innerHeight*.31);
+  if(r.bottom<offset+10||r.top>innerHeight-15||!r.width)continue;
+  const d= r.top<=line && r.bottom>=line?0:Math.min(Math.abs(r.top-line),Math.abs(r.bottom-line));
+  if(d<dist){best=el.id||el.parentElement.id;dist=d}
+ }
+ return best;
+}
+if(qs('.essay')){
+ let wide=innerWidth;
+ // Browser reflow can move the summary that a reader just opened under the header.
+ window.addEventListener('resize',()=>{
+  const delta=innerWidth-wide;wide=innerWidth;
+  if(Math.abs(delta)<8)return;
+  const focus=document.activeElement;
+  const el=focus?.matches('.essay summary,.essay button,.essay input')?focus:null;
+  if(!el)return;
+  requestAnimationFrame(()=>{
+   const r=el.getBoundingClientRect(),y=Math.max(0,qs('.top').getBoundingClientRect().bottom);
+   if(r.top<y+16||r.bottom>innerHeight-16)el.scrollIntoView({block:'center',behavior:'instant'});
+  });
+ });
+}
+
 let focusCitation='';
 for(const d of all('details.cite')){
  d.addEventListener('toggle',()=>{
@@ -111,7 +148,11 @@ alt.addEventListener('click',()=>{
  if(focus?.open&&!focus.closest('[hidden]'))target.hash=focus.id;
  else if(dest?.matches('details.cite:not([open])'))target.hash=dest.closest('article').id;
  else if(dest?.closest('[hidden]'))target.hash='';
- else if(!dest&&row&&scrollY>44)target.hash=row.id;
+ else if(dest?.matches('.footnotes li[id],sup.fn[id]')&&dest.getBoundingClientRect().top>qs('.top').getBoundingClientRect().bottom&&dest.getBoundingClientRect().bottom<innerHeight)target.hash=dest.id;
+ else if(qs('.essay')&&scrollY>90){
+  const mark=readingTarget();
+  if(mark)target.hash=mark;
+ }else if(!dest&&row&&scrollY>44)target.hash=row.id;
  alt.href=target.href;
 });
 window.addEventListener('hashchange',anchor);

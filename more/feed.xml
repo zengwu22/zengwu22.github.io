@@ -2,27 +2,62 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
  <id>https://zengwu.cc/more/</id><title>曾武博士 · 研究札记</title>
  <link rel="self" href="https://zengwu.cc/more/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/"/>
- <updated>2026-12-27T00:00:00+08:00</updated>
+ <updated>2026-12-28T00:00:00+08:00</updated>
  <author><name>曾武博士</name><uri>https://zengwu.cc/more/about.html</uri></author>
  <entry>
+ <id>https://zengwu.cc/more/note-model.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-model.html"/>
+ <title>船模的一秒钟</title><category term="工程随笔"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>把一艘百米长的船缩成一米，拍下它经过镜头的那一秒。要让它看起来像真船，这段画面该放多久？</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/note-agreement.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-agreement.html"/>
+ <title>两支温度计的分歧</title><category term="仪器与测量"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>把 B 表的模拟读数全都调高 2 °C，相关系数仍是 0.9999。只凭这个数，能放心换表吗？</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/note-rotor.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-rotor.html"/>
+ <title>八帧照片，两种转法</title><category term="机械与成像"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>一秒拍八次。顺时针转七圈和逆时针转一圈，照片里的记号次次重合。把相机改成每秒拍九次，哪一帧先露出破绽？</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/note-daybreak.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-daybreak.html"/>
+ <title>大连，清晨五点半</title><category term="城市与时间"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>2021 年 9 月 1 日清晨五点半，大连的太阳已经升起八分钟。北京还要再等十二分钟。</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/note-pause.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-pause.html"/>
+ <title>提问之后的五秒钟</title><category term="讲台与课堂"/>
+ <published>2026-12-28T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>假如把一张 A4 纸放大到一米厚，沿着它的长边走，得走到教室门口、操场尽头，还是校门外？</summary>
+ </entry>
+<entry>
  <id>https://zengwu.cc/more/note-device.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/note-device.html"/>
  <title>芯片如何驱动，系统如何集成</title><category term="仪器设计"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
  <summary>手指能驱动芯片，还需要仪器吗？</summary>
  </entry>
 <entry>
  <id>https://zengwu.cc/more/note-context.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/note-context.html"/>
  <title>一份空气样本代表多大的空间？</title><category term="环境监测"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
  <summary>同一间房的上午和下午，两间房的同一时刻。图上都只有两个点，能从中读到什么？</summary>
  </entry>
 <entry>
  <id>https://zengwu.cc/more/note-ballast.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/note-ballast.html"/>
  <title>从轮机工程到微流控</title><category term="研究经历"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
- <summary>2026 年秋，在清华大学医学院的开学典礼上，我讲起了大连的一间实验室。</summary>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <summary>如果给这次转专业标上年份，入学通知书和那篇微藻论文会给出不同的答案。</summary>
  </entry>
 </feed>
