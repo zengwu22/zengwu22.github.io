@@ -28,6 +28,17 @@ function anchor(){
  }
  const dest=document.getElementById(hash);
  if(dest?.matches('details.cite'))dest.open=true;
+ if(dest?.matches('.prose h2 + p[id]')){
+   const section=dest.parentElement;
+   const align=()=>{
+    if(location.hash==='#'+dest.id) section.scrollIntoView({block:'start',behavior:'instant'});
+   };
+   requestAnimationFrame(()=>{
+    align();
+    const previous=scrollY;
+    document.fonts.ready.then(()=>{if(Math.abs(scrollY-previous)<3)align()});
+   });
+ }
  if(dest && (dest.matches('details.cite')||dest.matches('[data-item]'))){
    if(dest.closest('[hidden]')&&inventory)qs('[data-reset]',inventory).click();
    const target=dest.matches('details.cite')?dest.closest('article'):dest;

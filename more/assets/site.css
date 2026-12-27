@@ -689,10 +689,11 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
 }
 @media(min-width:760px) and (max-width:985px){
  .pg-index .topline,.pg-index .topline nav{gap:15px}
- .pg-index .cover-face{display:none}
+ .pg-index .cover-face{width:43px;margin-right:-3px}
  html:lang(en) .pg-index .topline .wordmark{display:flex;flex-direction:column;gap:3px}
- html:lang(en) .pg-index .topline .wordmark .marksep,html:lang(en) .pg-index .topline .wordmark .mast-research{display:none}
+ html:lang(en) .pg-index .topline .wordmark .marksep{display:none}
  html:lang(en) .pg-index .topline nav{gap:14px}
+ html:lang(en) .pg-index .topline .wordmark .mast-research{display:block;font-size:13.5px;margin-top:0}
 }
 @media(max-width:759px){
  .pg-index .topline{grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:0;padding-top:11px}
@@ -703,8 +704,9 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
  .pg-index .topline .wordmark .role{font-size:15.5px}
  .pg-index .topline .wordmark .mast-research{margin-top:5px;font-size:13px}
  html:lang(en) .pg-index .topline .wordmark{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
- html:lang(en) .pg-index .topline .wordmark .marksep,html:lang(en) .pg-index .topline .wordmark .mast-research{display:none}
+ html:lang(en) .pg-index .topline .wordmark .marksep{display:none}
  html:lang(en) .pg-index .topline .wordmark .role{font-size:16px;line-height:1.25}
+ html:lang(en) .pg-index .topline .wordmark .mast-research{display:block;margin-top:1px;font-size:13.5px;line-height:1.15}
  .pg-index .topline .switch{margin-top:0}
  .filter-notes{margin-bottom:22px}
  .filter-notes .choices{gap:1px 16px}
@@ -725,6 +727,7 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
  .pg-index .topline{column-gap:8px}
  .pg-index .topline .switch{font-size:16px}
  .pg-index .cover-face{width:37px}
+ html:lang(en) .pg-index .topline .wordmark .mast-research{font-size:12px}
 }
 @media print{.filter-notes,.endnotes{display:none}.cover-face{margin:0}}
 
@@ -741,3 +744,8 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
 .see-note .goto{padding-left:.34em}
 .footnotes a[href^="https://doi.org/"]{white-space:nowrap}
 .prose .see-note+p{margin-top:17px}
+/* A link to paragraph one should also show its section title. */
+.pg-essay main .prose h2+p[id]{scroll-margin-top:186px}
+@media(max-height:719px){
+ .pg-essay main .prose h2+p[id]{scroll-margin-top:72px}
+}
