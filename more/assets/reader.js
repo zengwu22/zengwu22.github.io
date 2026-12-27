@@ -1,0 +1,118 @@
+'use strict';
+// Keep URL fragments stable for readers of the previous academic page.
+const qs=(s,root=document)=>root.querySelector(s);
+const all=(s,root=document)=>[...root.querySelectorAll(s)];
+const zh=document.documentElement.lang.startsWith('zh');
+const here=new URL(location.href);
+const alt=qs('[data-alternate]');
+const canonicalAlternate=alt.href;
+const inventory=qs('[data-inventory]');
+let searchString='',choice='all';
+function preservePlace(){
+ const target=new URL(canonicalAlternate);
+ target.hash=location.hash;
+ if(choice!=='all')target.searchParams.set('show',choice);
+ if(searchString)target.searchParams.set('q',searchString);
+ alt.href=target.href;
+}
+function notice(text){
+ const status=qs('[data-count]');
+ if(status)status.textContent=text;
+}
+function anchor(){
+ const hash=location.hash.slice(1);
+ if(hash && !document.getElementById(hash) && document.body.classList.contains('pg-index')){
+   const legacy={research:'research.html#research',about:'about.html#about',talks:'talks.html','papers-label':'publications.html#published','background-label':'about.html#about','life-label':'about.html#life','research-label':'research.html#research',papers:'publications.html#published',life:'about.html#life',background:'about.html#about',tsinghua:'about.html#about',pool:'about.html#life',journey:'note-ballast.html',speech:'about.html#life',sequencing:'about.html#libraries',diagnostics:'about.html#devices',organoids:'about.html#organoids',practice:'about.html#about',dicp:'about.html#about','first-lesson':'about.html#about'};
+   const next=/^(paper|cite)-[a-z][a-z0-9-]*$/.test(hash)?'publications.html#'+hash:/^work-[a-z][a-z0-9-]*$/.test(hash)?'research.html#'+hash:(Object.hasOwn(legacy,hash)?legacy[hash]:null);
+   if(next){location.replace(next);return}
+ }
+ const dest=document.getElementById(hash);
+ if(dest?.matches('details.cite'))dest.open=true;
+ if(dest && (dest.matches('details.cite')||dest.matches('[data-item]'))){
+   if(dest.closest('[hidden]')&&inventory)qs('[data-reset]',inventory).click();
+   const target=dest.matches('details.cite')?dest.closest('article'):dest;
+   requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+ }
+ preservePlace();
+}
+if(inventory){
+ const search=qs('[type=search]',inventory);
+ const controls=qs('[data-controls]',inventory);
+ const options=all('[data-show]',inventory);
+ const rows=all('[data-item]',inventory);
+ const keys=s=>s.toLowerCase().normalize('NFKC').replace(/[\s.,;:()/\\\-‐‑–—·*，。：]+/g,'');
+ const query=here.searchParams.get('show');
+ const valid=options.some(b=>b.dataset.show===query);
+ choice=valid?query:'all';
+ if(search)search.value=here.searchParams.get('q')||'';
+ controls.hidden=false;
+ function apply(){
+   searchString=search?.value.trim()||'';
+   const tokens=searchString.split(/\s+/).map(keys).filter(Boolean);
+   let count=0;
+   for(const row of rows){
+     const haystack=keys(row.dataset.key||'');
+     row.hidden=(choice!=='all'&&row.dataset.type!==choice)||!tokens.every(word=>haystack.includes(word));
+     if(!row.hidden)count++;
+   }
+   for(const year of all('[data-year]',inventory))year.hidden=!qs('[data-item]:not([hidden])',year);
+   for(const opt of options)opt.setAttribute('aria-pressed',String(opt.dataset.show===choice));
+   qs('[data-empty]',inventory).hidden=!!count;
+   notice(zh?`共 ${count} 条记录`:`${count} ${count===1?'record':'records'}`);
+   preservePlace();
+ }
+ search?.addEventListener('input',apply);
+ for(const option of options)option.addEventListener('click',()=>{choice=option.dataset.show;apply()});
+ qs('[data-reset]',inventory).addEventListener('click',()=>{
+   choice='all';if(search){search.value='';search.focus()}apply();
+ });
+ window.addEventListener('pageshow',apply);
+ apply();
+}
+// File URLs are isolated in some browsers. The exact same bytes are embedded as an offline download.
+if(location.protocol==='file:')for(const a of all('a[data-file]'))a.href=a.dataset.file;
+for(const btn of all('[data-copy]')){
+ btn.hidden=false;
+ const pre=qs('pre',btn.closest('.citation'));
+ const status=qs('[role=status]',btn.parentNode);
+ let cleanup;
+ btn.addEventListener('click',async()=>{
+   let success=false;
+   try{await navigator.clipboard.writeText(pre.textContent);success=true}
+   catch{
+     const selection=window.getSelection();
+     const range=document.createRange();range.selectNodeContents(pre);
+     selection.removeAllRanges();selection.addRange(range);
+     try{success=document.execCommand('copy')}catch{}
+     if(success)selection.removeAllRanges();
+   }
+   status.textContent=success?(zh?'已复制':'Copied'):(zh?'引文已选中，请手动复制':'Text selected. Copy with your keyboard.');
+   clearTimeout(cleanup);
+   if(success)cleanup=setTimeout(()=>{status.textContent=''},2600);
+ });
+}
+// An explicit footnote or deep link takes precedence over the current scroll position.
+let focusCitation='';
+for(const d of all('details.cite')){
+ d.addEventListener('toggle',()=>{
+  if(d.open)focusCitation=d.id;
+  else if(focusCitation===d.id)focusCitation='';
+ });
+}
+alt.addEventListener('click',()=>{
+ preservePlace();
+ const target=new URL(alt.href);
+ const dest=document.getElementById(location.hash.slice(1));
+ const focus=document.getElementById(focusCitation);
+ const row=all('.publication[id], .talk[id], .work[id],.footnotes li[id],.teaser[id],.paper-entry[id]').find(el=>{
+   const rect=el.getBoundingClientRect(), y=qs('.top').getBoundingClientRect().bottom;
+   return rect.width && rect.top<Math.max(140,y+80)&&rect.bottom>Math.max(24,y+30);
+ });
+ if(focus?.open&&!focus.closest('[hidden]'))target.hash=focus.id;
+ else if(dest?.matches('details.cite:not([open])'))target.hash=dest.closest('article').id;
+ else if(dest?.closest('[hidden]'))target.hash='';
+ else if(!dest&&row&&scrollY>44)target.hash=row.id;
+ alt.href=target.href;
+});
+window.addEventListener('hashchange',anchor);
+anchor();

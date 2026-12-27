@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
+ <id>https://zengwu.cc/more/</id><title>曾武博士 · 研究札记</title>
+ <link rel="self" href="https://zengwu.cc/more/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/"/>
+ <updated>2026-12-27T00:00:00+08:00</updated>
+ <author><name>曾武博士</name><uri>https://zengwu.cc/more/about.html</uri></author>
+ <entry>
+ <id>https://zengwu.cc/more/note-device.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-device.html"/>
+ <title>芯片如何驱动，系统如何集成</title><category term="仪器设计"/>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <summary>手指能驱动芯片，还需要仪器吗？</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/note-context.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-context.html"/>
+ <title>一份空气样本代表多大的空间？</title><category term="环境监测"/>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <summary>同一间房的上午和下午，两间房的同一时刻。图上都只有两个点，能从中读到什么？</summary>
+ </entry>
+<entry>
+ <id>https://zengwu.cc/more/note-ballast.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-ballast.html"/>
+ <title>从轮机工程到微流控</title><category term="研究经历"/>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated>
+ <summary>2026 年秋，在清华大学医学院的开学典礼上，我讲起了大连的一间实验室。</summary>
+ </entry>
+</feed>
