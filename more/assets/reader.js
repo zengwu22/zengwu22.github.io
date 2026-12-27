@@ -29,15 +29,30 @@ function anchor(){
  const dest=document.getElementById(hash);
  if(dest?.matches('details.cite'))dest.open=true;
  if(dest?.matches('.prose h2 + p[id]')){
-   const section=dest.parentElement;
-   const align=()=>{
-    if(location.hash==='#'+dest.id) section.scrollIntoView({block:'start',behavior:'instant'});
-   };
-   requestAnimationFrame(()=>{
-    align();
-    const previous=scrollY;
-    document.fonts.ready.then(()=>{if(Math.abs(scrollY-previous)<3)align()});
-   });
+  const section=dest.parentElement;
+  // An engine can still apply native fragment scrolling after a deferred script.
+  // Give the paragraph exactly the section's offset plus the real heading height.
+  const sync=()=>{
+   const h=dest.getBoundingClientRect().top-section.getBoundingClientRect().top;
+   dest.style.setProperty('--section-prefix',Math.ceil(h)+'px');
+  };
+  const align=()=>{
+   if(location.hash!=='#'+dest.id)return;
+   sync();
+   section.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  sync();
+  requestAnimationFrame(align);
+  if(document.readyState!=='complete'){
+   window.addEventListener('load',()=>requestAnimationFrame(()=>{
+    if(dest.getBoundingClientRect().top>=0&&dest.getBoundingClientRect().top<innerHeight*.85)align();
+   }),{once:true});
+  }
+  document.fonts.ready.then(()=>{
+   sync();
+   const heading=section.querySelector('h2').getBoundingClientRect();
+   if(heading.top<qs('.top').getBoundingClientRect().bottom+6&&dest.getBoundingClientRect().top>=0)align();
+  });
  }
  if(dest && (dest.matches('details.cite')||dest.matches('[data-item]'))){
    if(dest.closest('[hidden]')&&inventory)qs('[data-reset]',inventory).click();

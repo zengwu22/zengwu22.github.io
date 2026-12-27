@@ -745,7 +745,10 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
 .footnotes a[href^="https://doi.org/"]{white-space:nowrap}
 .prose .see-note+p{margin-top:17px}
 /* A link to paragraph one should also show its section title. */
-.pg-essay main .prose h2+p[id]{scroll-margin-top:186px}
+.pg-essay main .prose h2+p[id]{scroll-margin-top:calc(138px + var(--section-prefix,88px))}
+@media(max-width:520px){
+ .pg-essay main .prose h2+p[id]{scroll-margin-top:calc(138px + var(--section-prefix,128px))}
+}
 @media(max-height:719px){
- .pg-essay main .prose h2+p[id]{scroll-margin-top:72px}
+ .pg-essay main .prose h2+p[id]{scroll-margin-top:calc(22px + var(--section-prefix,128px))}
 }
