@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
  <id>https://zengwu.cc/more/en/</id><title>Wu Zeng, PhD · Research notes</title>
  <link rel="self" href="https://zengwu.cc/more/en/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/en/"/>
- <updated>2026-12-28T00:00:00+08:00</updated>
+ <updated>2026-12-29T00:00:00+08:00</updated>
  <author><name>Wu Zeng, PhD</name><uri>https://zengwu.cc/more/en/about.html</uri></author>
  <entry>
  <id>https://zengwu.cc/more/en/note-model.html</id>
@@ -57,7 +57,7 @@
  <id>https://zengwu.cc/more/en/note-ballast.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/en/note-ballast.html"/>
  <title>From marine engineering to microfluidics</title><category term="Personal essay"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-29T00:00:00+08:00</updated>
  <summary>When did I change fields? My admission letter and a paper on microalgae give different answers.</summary>
  </entry>
 </feed>

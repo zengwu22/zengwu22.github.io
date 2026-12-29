@@ -67,6 +67,71 @@ if(inventory){
  const options=all('[data-show]',inventory);
  const rows=all('[data-item]',inventory);
  const keys=s=>s.toLowerCase().normalize('NFKC').replace(/[\s.,;:()/\\\-‐‑–—·*，。：]+/g,'');
+ // Each entry keeps its original-language text and a shared paragraph anchor.
+ const catalog=new Map(rows.map(row=>{
+   const passages=JSON.parse(row.dataset.passages||'[]');
+   const body=passages.flatMap(([id,cn,en])=>[zh?cn:en,zh?en:cn].map((text,i)=>({
+     id,text,local:i===0,folded:keys(text)
+   })));
+   return [row,{body,haystack:[keys(row.dataset.key||''),...body.map(x=>x.folded)].join(' ')}];
+ }));
+ function markPassage(p,hit,words){
+   // Fold only for comparison. Keep all original punctuation, spaces and case on screen.
+   const offsets=[];
+   let offset=0;
+   for(const c of hit.text){
+     const size=keys(c).length;
+     for(let i=0;i<size;i++)offsets.push([offset,offset+c.length]);
+     offset+=c.length;
+   }
+   const ranges=[];
+   for(const word of words){
+     const i=hit.folded.indexOf(word),j=i+word.length-1;
+     if(i>=0&&offsets[i]&&offsets[j])ranges.push([offsets[i][0],offsets[j][1]]);
+   }
+   ranges.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+   let pos=0;
+   for(const [start,end] of ranges){
+     if(start<pos)continue;
+     const mark=document.createElement('mark');
+     mark.textContent=hit.text.slice(start,end);
+     p.append(hit.text.slice(pos,start),mark);
+     pos=end;
+   }
+   p.append(hit.text.slice(pos));
+ }
+ function showPassage(row,record,words){
+   const box=qs('[data-match]',row);
+   if(!box)return;
+   box.hidden=true;
+   box.previousElementSibling.hidden=false;
+   box.replaceChildren();
+   if(row.hidden||!words.length)return;
+   // Prefer more matches, then the current language, then body text over a heading.
+   let best=null,score=0;
+   for(const hit of record.body){
+     const matches=words.filter(word=>hit.folded.includes(word)).length;
+     if(!matches)continue;
+     const rank=matches*4+(hit.local?2:0)+Number(/-p\d+$/.test(hit.id));
+     if(rank>score){score=rank;best=hit}
+   }
+   if(!best)return;
+   const p=document.createElement('p'),link=document.createElement('a');
+   p.lang=(best.local===zh)?'zh-CN':'en';
+   markPassage(p,best,words);
+   link.hreflang=p.lang;
+   link.href=(best.local?'':zh?'en/':'../')+qs('h3 a',row).getAttribute('href')+'#'+best.id;
+   link.textContent=best.local?(zh?'查看原文段落':'Read in context'):(zh?'查看英文原文':'Read in Chinese');
+   const title=qs('h3 a',row).textContent.replace(/\s*→\s*$/,'');
+   link.setAttribute('aria-label',link.textContent+' · '+title);
+   const arrow=document.createElement('span');
+   arrow.setAttribute('aria-hidden','true');
+   arrow.textContent=' →';
+   link.append(arrow);
+   box.append(p,link);
+   box.previousElementSibling.hidden=true;
+   box.hidden=false;
+ }
  const query=here.searchParams.get('show');
  const valid=options.some(b=>b.dataset.show===query);
  choice=valid?query:'all';
@@ -74,18 +139,32 @@ if(inventory){
  controls.hidden=false;
  function apply(){
    searchString=search?.value.trim()||'';
-   const tokens=searchString.split(/\s+/).map(keys).filter(Boolean);
+   const phrase=inventory.dataset.inventory==='papers'
+     ?searchString.replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i,'')
+     :searchString;
+   const tokens=[...new Set(phrase.split(/\s+/).map(keys).filter(Boolean))];
    let count=0;
    for(const row of rows){
-     const haystack=keys(row.dataset.key||'');
+     const record=catalog.get(row),haystack=record.haystack;
      row.hidden=(choice!=='all'&&row.dataset.type!==choice)||!tokens.every(word=>haystack.includes(word));
      if(!row.hidden)count++;
+     showPassage(row,record,tokens);
    }
    for(const year of all('[data-year]',inventory))year.hidden=!qs('[data-item]:not([hidden])',year);
+   if(inventory.dataset.inventory==='papers'){
+     const jumps=qs('.subnav',inventory);
+     for(const a of all('[data-jump]',jumps)){
+       const group=document.getElementById(a.dataset.jump);
+       const n=all('[data-item]:not([hidden])',group).length;
+       qs('span',a).textContent=n;
+       a.hidden=!n;
+     }
+     jumps.classList.toggle('empty-nav',!count);
+   }
    for(const opt of options)opt.setAttribute('aria-pressed',String(opt.dataset.show===choice));
    qs('[data-empty]',inventory).hidden=!!count;
    notice(zh?`共 ${count} 条记录`:`${count} ${count===1?'record':'records'}`);
-   if(inventory.dataset.inventory==='notes'&&['http:','https:'].includes(location.protocol)){
+   if(['http:','https:'].includes(location.protocol)){
     const nav=new URL(location.href);
     if(choice==='all')nav.searchParams.delete('show');else nav.searchParams.set('show',choice);
     if(searchString)nav.searchParams.set('q',searchString);else nav.searchParams.delete('q');
@@ -140,6 +219,22 @@ function readingTarget(){
  return best;
 }
 if(qs('.essay')){
+ // Restore a filtered index only for direct arrivals from our own notes page.
+ // A shared article URL stays clean and contains no query history.
+ if(document.referrer&&/^https?:$/.test(location.protocol)){
+   const from=new URL(document.referrer);
+   const paths=['notes.html',zh?'en/notes.html':'../notes.html'].map(k=>new URL(k,here).pathname);
+   if(from.origin===here.origin&&paths.includes(from.pathname)&&(from.searchParams.get('q')||from.searchParams.get('show'))){
+     const back=new URL(from.pathname,here);
+     for(const key of ['q','show'])if(from.searchParams.get(key))back.searchParams.set(key,from.searchParams.get(key));
+     const id=here.pathname.match(/\/note-([a-z0-9-]+)\.html$/);
+     if(id)back.hash='entry-'+id[1];
+     for(const a of all('.essay header .category a[href="notes.html"],.essay .endnotes a[href="notes.html"]')){
+       a.href=back.href;
+       a.textContent=zh?'返回检索结果':'Back to results';
+     }
+   }
+ }
  let wide=innerWidth;
  // Browser reflow can move the summary that a reader just opened under the header.
  window.addEventListener('resize',()=>{
@@ -174,7 +269,7 @@ alt.addEventListener('click',()=>{
  if(focus?.open&&!focus.closest('[hidden]'))target.hash=focus.id;
  else if(dest?.matches('details.cite:not([open])'))target.hash=dest.closest('article').id;
  else if(dest?.closest('[hidden]'))target.hash='';
- else if(dest?.matches('.footnotes li[id],sup.fn[id]')&&dest.getBoundingClientRect().top>qs('.top').getBoundingClientRect().bottom&&dest.getBoundingClientRect().bottom<innerHeight)target.hash=dest.id;
+ else if(dest?.matches('.prose p[id],.footnotes li[id],sup.fn[id]')&&dest.getBoundingClientRect().top>qs('.top').getBoundingClientRect().bottom&&dest.getBoundingClientRect().bottom<innerHeight)target.hash=dest.id;
  else if(qs('.essay')&&scrollY>90){
   const mark=readingTarget();
   if(mark)target.hash=mark;

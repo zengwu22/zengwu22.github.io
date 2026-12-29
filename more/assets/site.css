@@ -1,6 +1,6 @@
 /* Wu Zeng · academic pages. All styles are local to /more/. */
-@font-face{font-family:Academic;src:url("academic-400.woff2?v=8de558e883ec") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
-@font-face{font-family:Academic;src:url("academic-600.woff2?v=57f16e8d9b70") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-400.woff2?v=647296ee8f70") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-600.woff2?v=ccda7e71e3e3") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
 :root{
  --ink:#162637;--text:#2b3a47;--soft:#526375;--accent:#703555;--link:#21516e;
  --muted:#627180;--line:#d7dde1;--firm:#89959d;--paper:#fff;--pale:#f5f7f8;
@@ -15,7 +15,7 @@ html{font-size:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;color:var(--text);background:var(--paper);font:400 17px/1.7 var(--body);font-kerning:normal;overflow-wrap:break-word;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 html:lang(en) body{font-size:18px;line-height:1.55}
 h1,h2,h3,p,ul,ol,li,pre{margin:0;padding:0}
-h1,h2,h3,.wordmark,.myrole{font-family:var(--display);color:var(--ink);font-weight:600;text-wrap:balance}
+h1,h2,h3,.wordmark,.other-name{font-family:var(--display);color:var(--ink);font-weight:600;text-wrap:balance}
 h1{font-size:clamp(34px,3vw,43px);line-height:1.28;letter-spacing:.012em}
 h2{font-size:24px;line-height:1.4}
 h3{font-size:21px;line-height:1.44}
@@ -44,11 +44,6 @@ main{flex:1;padding-block:52px 90px}
 .top{border-top:4px solid var(--ink)}
 .topline{display:flex;align-items:center;gap:36px;border-bottom:1px solid var(--firm);min-height:94px}
 .wordmark{display:inline-flex;gap:16px;align-items:baseline;white-space:nowrap;text-decoration:none;line-height:1.1;margin-right:auto}
-.wordmark [lang="zh-CN"]{font-size:32px;letter-spacing:.055em}
-.wordmark [lang="en"]{font-size:27px;letter-spacing:-.025em}
-.wordmark span+span{font-weight:400;color:var(--soft)}
-.wordmark span+span[lang="zh-CN"]{font-size:24px}
-.wordmark span:first-child[lang=en]{font-size:34px}
 nav{display:flex;align-items:stretch;align-self:stretch;gap:clamp(20px,2.55vw,38px);font-size:16px}
 nav a,.switch{display:flex;align-items:center;color:var(--text);line-height:1.4;text-decoration:none;position:relative;white-space:nowrap}
 nav a[aria-current]{color:var(--accent);font-weight:600}
@@ -64,7 +59,7 @@ footer .campus{font-size:.95em}
 .profile{position:sticky;top:32px;min-width:0;font-size:16px;line-height:1.78}
 .identity{display:flex;flex-direction:column;align-items:start;gap:24px}
 .portrait{display:block;width:164px;height:auto;max-width:100%;margin-top:-12px}
-.myrole{font-size:22px;font-weight:600;line-height:1.35;margin-bottom:9px}
+.other-name{font-size:22px;font-weight:600;line-height:1.35;margin-bottom:9px}
 .myschool{color:var(--text)}
 .advisor{font-size:15px;margin-top:9px;color:var(--soft)}
 .scholar-links{display:grid;border-top:1px solid var(--line);gap:7px;max-width:206px;margin-top:20px;padding-top:16px}
@@ -74,7 +69,7 @@ footer .campus{font-size:.95em}
 .email{overflow-wrap:anywhere}
 html:lang(en) .profile{font-size:17px;line-height:1.5}
 html:lang(en) .advisor,html:lang(en) .scholar-links>div:last-child{font-size:17px}
-html:lang(en) .myrole{font-size:25px}
+html:lang(en) .other-name{font-size:25px}
 .profile .external{width:.6em;height:.6em}
 .content{min-width:0}
 .introduction p,.aboutcopy p{font-size:17px;line-height:1.92;text-wrap:pretty}
@@ -188,8 +183,8 @@ html:lang(en) :is(.talk,.teaser) h2{font-size:24px;line-height:1.28}
 .talk:first-child,.teaser:first-of-type{border-color:var(--firm)}
 .talk-meta{display:grid;gap:4px;align-content:start}
 .talk time{color:var(--accent);font:400 21px/1.38 var(--roman)}
-.tag,.category,.continue>div{color:var(--soft);font-size:15px}
-html:lang(en) :is(.tag,.category,.continue>div){font-size:17px}
+.tag,.category{color:var(--soft);font-size:15px}
+html:lang(en) :is(.tag,.category){font-size:17px}
 .talk p,.teaser p{color:var(--soft);font-size:16px;margin-top:7px;line-height:1.72}
 .talk .mention{font-size:14.5px;margin-top:4px;color:var(--accent)}
 html:lang(en) :is(.talk,.teaser) p{font-size:18px;line-height:1.5}
@@ -218,9 +213,6 @@ html:lang(en) .prose p{font-size:21px;line-height:1.68}
 .footnotes :target{background:var(--pale);outline:5px solid var(--pale)}
 .refmark{color:var(--accent)}
 .aside-ref{font-size:16px;color:var(--soft);margin-top:27px}
-.continue{border-top:1px solid var(--line);margin-top:38px;padding-top:20px}
-.continue a{font:600 19px/1.6 var(--display);display:inline-block;margin-top:6px}
-html:lang(en) .continue a{font-size:22px}
 
 /* Responsive layouts */
 @media (max-height:625px){.profile{position:static}}
@@ -266,7 +258,7 @@ html:lang(en) .continue a{font-size:22px}
  .profile{position:static;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;border-bottom:1px solid var(--line);padding-bottom:25px}
  .identity{display:flex;flex-direction:row;gap:20px;align-items:center}
  .portrait{width:104px;flex-shrink:0;margin:0}
- .myrole,html:lang(en) .myrole{font-size:20px;margin:0 0 4px}
+ .other-name,html:lang(en) .other-name{font-size:20px;margin:0 0 4px}
  .myschool,.advisor{font-size:15px;line-height:1.55}
  .advisor,html:lang(en) .advisor{margin-top:4px;font-size:15px}
  .scholar-links{margin-top:0;border:0;padding:0;flex-shrink:0;gap:8px}
@@ -345,7 +337,7 @@ html:lang(en) .continue a{font-size:22px}
  .identity{gap:19px}
  .portrait{width:88px}
  .myschool,.advisor,.advisor:lang(en){font-size:14.5px}
- .myrole{font-size:19px}
+ .other-name{font-size:19px}
  .scholar-links{gap:5px 13px}
  .scholar-links>div,.scholar-links>div:last-child,html:lang(en) .scholar-links>div:last-child{font-size:15px;gap:12px}
  h1{font-size:clamp(24px,7.1vw,31px)}
@@ -385,7 +377,7 @@ html:lang(en) .continue a{font-size:22px}
  h1,h2,h3{break-after:avoid}
  .publication,.talk,.work,.direction,.teaser,.footnotes li{break-inside:avoid}
  .publication h3,.publication h3:lang(en){font-size:13pt}
- article.publication[data-item]::after{content:"DOI  " attr(data-doi);font:10pt var(--roman)}
+ article.publication[data-doi]::after{content:"DOI  " attr(data-doi);font:10pt var(--roman)}
  a{color:inherit}
 }
 
@@ -461,22 +453,18 @@ html:lang(en) .continue a{font-size:22px}
  :root{scroll-padding-top:138px}
 }
 
-/* Independent research journal */
+/* Journal masthead */
 .topline .wordmark{gap:0;line-height:1.3}
 .wordmark .signature{font:600 30px/1.2 var(--display);letter-spacing:.01em;color:var(--ink)}
-.wordmark .marksep{font:400 21px/1.2 var(--display);color:var(--firm);margin-inline:6px}
-.wordmark .role{font:400 18px/1.3 var(--display);color:var(--soft);letter-spacing:.035em}
 html:lang(en) .signature{font-size:31px;letter-spacing:-.03em}
-html:lang(en) .marksep{margin-inline:10px}
-html:lang(en) .role{font-size:19px;letter-spacing:0}
 .wordmark:hover .signature{color:var(--accent)}
 .journal{grid-template-columns:minmax(0,1fr) 244px;gap:clamp(56px,7vw,114px)}
 .pg-index main{padding-top:54px}
 .journal .rail{border-left:1px solid var(--line);padding-left:32px;position:sticky;top:125px;min-width:0}
 .journal .profile{position:static}
 .portrait{width:143px;height:auto;margin-top:-5px}
-.myrole,html:lang(en) .myrole{font-size:21px}
-.myrole:lang(zh-CN){font-size:23px;letter-spacing:-.018em}
+.other-name,html:lang(en) .other-name{font-size:21px}
+.other-name:lang(zh-CN){font-size:23px;letter-spacing:-.018em}
 .intro-aside{font-size:15.5px;line-height:1.85;color:var(--text);max-width:226px;margin-top:10px;text-wrap:pretty}
 html:lang(en) .intro-aside{font-size:17px;line-height:1.52}
 .profile .email{font-size:15.5px}
@@ -535,8 +523,6 @@ html:lang(en) .evidence figcaption{font-size:16px}
  .journal{gap:56px}
  .topline{gap:22px}
  .wordmark .signature,html:lang(en) .signature{font-size:27px}
- .wordmark .role,html:lang(en) .role{font-size:17px}
- .wordmark .marksep,html:lang(en) .marksep{margin-inline:5px}
  .topline nav{gap:22px}
  html:lang(en) .topline nav{gap:19px}
  .entry-links{gap:9px 20px}
@@ -555,16 +541,12 @@ html:lang(en) .evidence figcaption{font-size:16px}
  .topline nav,.topline:lang(en) nav{gap:15px}
  .switch{padding-left:12px}
  html:lang(en) .topline .wordmark{display:grid;gap:3px}
- html:lang(en) .topline .wordmark .marksep{display:none}
- html:lang(en) .topline .wordmark .role{font-size:16px}
 }
 @media(min-width:760px) and (max-width:880px){
  .topline{gap:16px}
  .journal{gap:30px;grid-template-columns:minmax(0,1fr) 217px}
  .journal .rail{padding-left:18px}
  .topline .wordmark .signature{font-size:23px}
- .wordmark .role{font-size:16px}
- .topline .wordmark .marksep{margin-inline:2px}
  .paper-entry h1{font-size:30px}
  .paper-entry>p{font-size:17px}
  .journal .portrait{width:122px}
@@ -575,7 +557,6 @@ html:lang(en) .evidence figcaption{font-size:16px}
  .topline{gap:0}
  .topline .wordmark .signature{font-size:26px}
  html:lang(en) .topline .wordmark{display:inline-flex}
- html:lang(en) .topline .wordmark .marksep{display:inline-block;margin-inline:8px}
  .topline nav,html:lang(en) .topline nav{gap:clamp(20px,6vw,41px)}
  .pg-index main{padding-top:28px}
  .journal{gap:40px}
@@ -584,7 +565,7 @@ html:lang(en) .evidence figcaption{font-size:16px}
  .rail-tail .rail-refs{display:none}
  .portrait{width:98px;margin-top:0}
  .intro-aside,html:lang(en) .intro-aside{margin-top:6px;font-size:15px;line-height:1.6;max-width:none}
- .myrole,.myrole:lang(zh-CN),html:lang(en) .myrole{margin-bottom:3px;font-size:20px}
+ .other-name,.other-name:lang(zh-CN),html:lang(en) .other-name{margin-bottom:3px;font-size:20px}
  .profile .scholar-links{margin-top:0;padding-top:0}
  .paper-entry h1{font-size:32px}
  .entry-meta{margin-bottom:10px}
@@ -617,11 +598,7 @@ html:lang(en) .evidence figcaption{font-size:16px}
 @media(max-width:520px){
  .topline nav,html:lang(en) .topline nav{gap:0;justify-content:space-between}
  .topline .wordmark .signature{font-size:23px}
- .topline .wordmark .role{font-size:15px}
  html:lang(en) .topline .wordmark{display:grid;gap:2px}
- html:lang(en) .topline .wordmark .marksep{display:none}
- html:lang(en) .topline .wordmark .role{font-size:15px}
- .topline .wordmark .marksep{font-size:17px;margin-inline:3px}
  .topline .switch{padding-left:0}
  .essay .divi{margin:0 7px}
  .pg-index main{padding-top:24px}
@@ -630,12 +607,10 @@ html:lang(en) .evidence figcaption{font-size:16px}
 }
 @media(max-width:385px){
  .topline .wordmark .signature{font-size:21px}
- .topline .wordmark .role{font-size:14px}
  .topline .switch{font-size:15px}
  .paper-entry h1{font-size:24px}
  .paper-entry h2{font-size:21px}
  .paper-entry>p{font-size:16.5px}
- .topline .wordmark .marksep{margin-inline:1px}
  .entry-links .journal-references a{font-size:14.6px}
  .entry-links .journal-references{gap:2px 12px}
  html:lang(en) .paper-entry h1{font-size:30px}
@@ -650,14 +625,6 @@ html:lang(en) .evidence figcaption{font-size:16px}
 
 .pg-essay .prose section,.pg-essay .prose p,.pg-essay .sheet{scroll-margin-top:12px}
 .pg-essay .prose section:target h2{color:var(--link)}
-:root:has(.pg-index){scroll-padding-top:145px}
-/* Keep the author's subject in view without repeating the CV. */
-.pg-index .topline{min-height:111px}
-.cover-face{width:52px;margin-right:-20px;line-height:0;flex-shrink:0}
-.cover-face img{width:100%;height:auto}
-.pg-index .topline .wordmark{display:grid;grid-template-columns:repeat(3,max-content);gap:0;align-items:baseline}
-.pg-index .topline .wordmark .mast-research{display:block;grid-column:1/-1;letter-spacing:.045em;margin-top:7px;color:var(--soft);font:400 14px/1.35 var(--display)}
-html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var(--display);letter-spacing:0}
 .filter-notes{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;margin-bottom:34px}
 .filter-notes .choices{gap:4px 20px}
 .filter-notes .choices button{min-height:44px;white-space:nowrap}
@@ -681,60 +648,27 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
 .essay .fn a{padding:2px}
 .essay .refmark a{font-family:var(--roman);text-decoration:none}
 @media(max-width:1100px){
- .pg-index .cover-face{margin-right:-10px}
- .pg-index .topline .wordmark .signature{font-size:25px}
- .pg-index .topline .wordmark .role{font-size:17px}
- html:lang(en) .pg-index .topline .wordmark .mast-research{font-size:15px}
- .pg-index .topline{min-height:98px}
 }
 @media(min-width:760px) and (max-width:985px){
- .pg-index .topline,.pg-index .topline nav{gap:15px}
- .pg-index .cover-face{width:43px;margin-right:-3px}
- html:lang(en) .pg-index .topline .wordmark{display:flex;flex-direction:column;gap:3px}
- html:lang(en) .pg-index .topline .wordmark .marksep{display:none}
- html:lang(en) .pg-index .topline nav{gap:14px}
- html:lang(en) .pg-index .topline .wordmark .mast-research{display:block;font-size:13.5px;margin-top:0}
 }
 @media(max-width:759px){
- .pg-index .topline{grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;row-gap:0;padding-top:11px}
- .pg-index .topline nav{grid-column:1/-1}
- .pg-index .topline .wordmark{margin:6px 0 8px;align-self:center}
- .pg-index .cover-face{margin-right:0;width:44px}
- .pg-index .topline .wordmark .signature{font-size:23px}
- .pg-index .topline .wordmark .role{font-size:15.5px}
- .pg-index .topline .wordmark .mast-research{margin-top:5px;font-size:13px}
- html:lang(en) .pg-index .topline .wordmark{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
- html:lang(en) .pg-index .topline .wordmark .marksep{display:none}
- html:lang(en) .pg-index .topline .wordmark .role{font-size:16px;line-height:1.25}
- html:lang(en) .pg-index .topline .wordmark .mast-research{display:block;margin-top:1px;font-size:13.5px;line-height:1.15}
- .pg-index .topline .switch{margin-top:0}
  .filter-notes{margin-bottom:22px}
  .filter-notes .choices{gap:1px 16px}
  .essay .revised{margin-left:0;flex-basis:100%}
 }
 @media(max-width:545px){
- .pg-index .topline{column-gap:10px}
- .pg-index .cover-face{width:40px}
- .pg-index .topline .wordmark .signature{font-size:21px}
- .pg-index .topline .wordmark .marksep{margin-inline:1px}
- .pg-index .topline .wordmark .role{font-size:14px}
  .issue .teaser p{font-size:16px}
  .issue .teaser p:lang(en){font-size:17px}
 }
 @media(max-width:350px){
- .pg-index .topline .wordmark .signature{font-size:19px}
- .pg-index .topline .wordmark .role{font-size:13px}
- .pg-index .topline{column-gap:8px}
- .pg-index .topline .switch{font-size:16px}
- .pg-index .cover-face{width:37px}
- html:lang(en) .pg-index .topline .wordmark .mast-research{font-size:12px}
 }
-@media print{.filter-notes,.endnotes{display:none}.cover-face{margin:0}}
 
 /* Keep anchor clearance on the content, so focusing the sticky navigation
    cannot move the paragraph being translated. */
 :root:has(.pg-essay){scroll-padding-top:0}
-.pg-essay main [id],.pg-essay main :is(input,button,summary,[tabindex]){scroll-margin-top:138px}
+.pg-essay{--reading-top:110px}
+@media(max-width:759px){.pg-essay{--reading-top:122px}}
+.pg-essay main [id],.pg-essay main :is(input,button,summary,[tabindex]){scroll-margin-top:var(--reading-top)}
 @media(max-height:719px){
  .pg-essay main [id],.pg-essay main :is(input,button,summary,[tabindex]){scroll-margin-top:22px}
 }
@@ -745,10 +679,95 @@ html:lang(en) .pg-index .topline .wordmark .mast-research{font:400 16px/1.25 var
 .footnotes a[href^="https://doi.org/"]{white-space:nowrap}
 .prose .see-note+p{margin-top:17px}
 /* A link to paragraph one should also show its section title. */
-.pg-essay main .prose h2+p[id]{scroll-margin-top:calc(138px + var(--section-prefix,88px))}
+.pg-essay main .prose h2+p[id]{scroll-margin-top:calc(var(--reading-top) + var(--section-prefix,88px))}
 @media(max-width:520px){
- .pg-essay main .prose h2+p[id]{scroll-margin-top:calc(138px + var(--section-prefix,128px))}
+ .pg-essay main .prose h2+p[id]{scroll-margin-top:calc(var(--reading-top) + var(--section-prefix,128px))}
 }
 @media(max-height:719px){
  .pg-essay main .prose h2+p[id]{scroll-margin-top:calc(22px + var(--section-prefix,128px))}
 }
+/* Personal pages share a compact name and a separate link to the notes index. */
+.topline{min-height:83px}
+.topline .wordmark .signature:lang(en){letter-spacing:-.026em}
+.topline .switch{min-height:40px}
+.topline nav a{font-family:var(--display)}
+.topline nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+.topline nav a[aria-current]:hover{text-decoration:none}
+.profile .other-name:lang(en){letter-spacing:-.015em}
+.profile .other-name:lang(zh-CN){letter-spacing:.015em}
+.profile .intro-aside{font-family:var(--display);line-height:1.58;margin-top:5px}
+.aboutcopy #life .inline+p{margin-top:24px}
+.aboutcopy #life .inline{margin-top:7px}
+.aboutcopy #life a{white-space:normal}
+.works+.mini .reading-list li:first-child{border-top:0}
+.works+.mini .reading-list{margin-top:0}
+.essay .continue{border-top:1px solid var(--firm);margin-top:40px;padding-top:24px}
+.essay .continue h2{font-size:20px;margin:0 0 14px}
+.essay .continue:lang(en) h2{font-size:23px}
+.essay .continue ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px}
+.essay .continue li{display:flex;flex-direction:column;align-items:start;gap:5px;min-width:0;font:400 14px/1.5 var(--display);color:var(--soft)}
+.essay .continue:lang(en) li{font-size:16px}
+.essay .continue a{display:inline-block;font:600 18px/1.55 var(--display);text-wrap:pretty}
+.essay .continue:lang(en) a{font-size:21px;line-height:1.28}
+.essay .continue .goto{font-weight:400;font-size:.86em}
+.essay .endnotes{padding-top:19px;margin-top:25px;border-top:1px solid var(--line)}
+.essay .endnotes a{min-height:36px;display:inline-flex;align-items:center}
+@media screen and (min-width:760px) and (max-width:870px){
+ html:lang(en) .topline nav{gap:clamp(10px,1.65vw,14px);font-size:16.5px}
+}
+@media screen and (max-width:759px){
+ .topline{min-height:0}
+ .topline .wordmark,html:lang(en) .topline .wordmark{display:flex;margin:16px 0 6px}
+ .topline .switch{margin:9px 0 0;min-height:42px;min-width:42px;justify-content:flex-end}
+ .topline nav,html:lang(en) .topline nav{grid-column:1/-1;justify-content:space-between;gap:0;min-height:45px}
+ .topline nav a{min-height:44px}
+}
+@media screen and (max-width:545px){
+ .topline .wordmark,html:lang(en) .topline .wordmark{margin:13px 0 5px}
+ .topline .switch{margin-top:7px}
+ html:lang(en) .topline nav{font-size:clamp(14px,4.2vw,17px)}
+ .essay .continue ul{grid-template-columns:1fr;gap:9px}
+ .essay .continue li{display:grid;grid-template-columns:6em minmax(0,1fr);align-items:baseline;gap:6px 13px}
+ .essay .continue:lang(en) li{grid-template-columns:1fr;gap:0}
+ .essay .continue a{font-size:17px}
+ .essay .continue h2{font-size:19px;margin-bottom:17px}
+ .essay .continue:lang(en) a{font-size:20px}
+ .essay .continue li+li{padding-top:11px;border-top:1px solid var(--line)}
+ .essay .endnotes{margin-top:20px;padding-top:11px}
+}
+@media print{.essay .continue,.essay .endnotes{display:none}}
+/* A search result quotes one paragraph, with an ordinary, shareable link. */
+.teaser [data-match] p{color:var(--text);text-wrap:pretty;font:400 16px/1.8 var(--display);overflow-wrap:anywhere}
+.teaser [data-match] p:lang(en){font-size:18px;line-height:1.55}
+.teaser [data-match] p:lang(zh-CN){font-size:16px;line-height:1.8}
+.teaser [data-match] mark{background:#fae9c2;color:var(--ink)}
+.teaser [data-match] a{display:inline-block;margin-top:5px;padding-block:5px;font:400 15.5px/1.5 var(--display)}
+.teaser [data-match] a:lang(en){font-size:17px}
+.prose p[id]:target{position:relative}
+.prose p[id]:target::before{content:'';position:absolute;inset-block:.3em;inset-inline-start:-14px;border-inline-start:2px solid var(--accent)}
+@media(max-width:580px){.prose p[id]:target::before{inset-inline-start:-10px}}
+@media print{.prose p[id]:target::before{display:none}}
+
+[data-inventory="papers"] .subnav a span{font-variant-numeric:tabular-nums}
+[data-inventory="papers"] .filters .search{width:min(100%,340px)}
+[data-inventory="papers"] .filters input{min-height:44px}
+[data-inventory="papers"] .filters button{min-height:44px}
+[data-inventory="papers"] .filters~[hidden]+.unpublished:not([hidden]){margin-top:16px}
+[data-inventory="papers"] .filters~.inventory:not([hidden])~.unpublished{margin-top:48px}
+[data-inventory="papers"] .year>h2{top:108px}
+@media(max-height:719px){[data-inventory="papers"] .year>h2{top:25px}}
+
+.subnav.empty-nav{visibility:hidden}
+.filter-notes .topic-short{display:none}
+@media screen and (max-width:570px){
+ .archive.notes .page-heading{flex-direction:row;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+ .archive.notes .page-heading>a{font-size:15.5px;min-height:32px}
+ .archive.notes .filter-notes{row-gap:4px;margin-bottom:16px}
+ .filter-notes .topic-long{display:none}
+ .filter-notes .topic-short{display:inline}
+ .archive.notes .filter-notes .choices{display:flex;flex:1 0 100%;justify-content:space-between;gap:2px 7px}
+ .archive.notes .filter-notes .choices button{min-width:42px;text-align:center;padding-inline:1px;font-size:16px}
+ html:lang(en) .archive.notes .filter-notes .choices button{font-size:clamp(14px,4.32vw,17px);min-width:29px}
+ .archive.notes .filter-notes input[type="search"]{font-size:16.5px}
+}
+

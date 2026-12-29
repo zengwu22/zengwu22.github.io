@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
  <id>https://zengwu.cc/more/</id><title>曾武博士 · 研究札记</title>
  <link rel="self" href="https://zengwu.cc/more/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/"/>
- <updated>2026-12-28T00:00:00+08:00</updated>
+ <updated>2026-12-29T00:00:00+08:00</updated>
  <author><name>曾武博士</name><uri>https://zengwu.cc/more/about.html</uri></author>
  <entry>
  <id>https://zengwu.cc/more/note-model.html</id>
@@ -57,7 +57,7 @@
  <id>https://zengwu.cc/more/note-ballast.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/note-ballast.html"/>
  <title>从轮机工程到微流控</title><category term="研究经历"/>
- <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-28T00:00:00+08:00</updated>
+ <published>2026-12-27T00:00:00+08:00</published><updated>2026-12-29T00:00:00+08:00</updated>
  <summary>如果给这次转专业标上年份，入学通知书和那篇微藻论文会给出不同的答案。</summary>
  </entry>
 </feed>
