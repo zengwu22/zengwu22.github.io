@@ -23,10 +23,13 @@ function anchor(){
  const hash=location.hash.slice(1);
  if(hash && !document.getElementById(hash) && document.body.classList.contains('pg-index')){
    const legacy={research:'research.html#research',about:'about.html#about',talks:'talks.html','papers-label':'publications.html#published','background-label':'about.html#about','life-label':'about.html#life','research-label':'research.html#research',papers:'publications.html#published',life:'about.html#life',background:'about.html#about',tsinghua:'about.html#about',pool:'about.html#life',journey:'note-ballast.html',speech:'about.html#life',sequencing:'about.html#libraries',diagnostics:'about.html#devices',organoids:'about.html#organoids',practice:'about.html#about',dicp:'about.html#about','first-lesson':'about.html#about'};
-   const next=/^(paper|cite)-[a-z][a-z0-9-]*$/.test(hash)?'publications.html#'+hash:/^work-[a-z][a-z0-9-]*$/.test(hash)?'research.html#'+hash:(Object.hasOwn(legacy,hash)?legacy[hash]:null);
+   const frontNote=hash.match(/^(?:entry|head)-([a-z][a-z0-9-]*)$/);
+   const collections={notes:'notes.html','plot-vessel':'note-model.html#plot-vessel'};
+   const next=frontNote?'notes.html#entry-'+frontNote[1]:Object.hasOwn(collections,hash)?collections[hash]:/^(paper|cite)-[a-z][a-z0-9-]*$/.test(hash)?'publications.html#'+hash:/^work-[a-z][a-z0-9-]*$/.test(hash)?'research.html#'+hash:(Object.hasOwn(legacy,hash)?legacy[hash]:null);
    if(next){location.replace(next);return}
  }
  const dest=document.getElementById(hash);
+ if(dest?.matches('details.author-record'))dest.open=true;
  if(dest?.matches('details.cite'))dest.open=true;
  if(dest?.matches('.prose h2 + p[id]')){
   const section=dest.parentElement;
@@ -250,6 +253,13 @@ if(qs('.essay')){
  });
 }
 
+let focusAuthor='';
+for(const entry of all('details.author-record')){
+ entry.addEventListener('toggle',()=>{
+  if(entry.open)focusAuthor=entry.id;
+  else if(focusAuthor===entry.id)focusAuthor='';
+ });
+}
 let focusCitation='';
 for(const d of all('details.cite')){
  d.addEventListener('toggle',()=>{
@@ -262,19 +272,68 @@ alt.addEventListener('click',()=>{
  const target=new URL(alt.href);
  const dest=document.getElementById(location.hash.slice(1));
  const focus=document.getElementById(focusCitation);
+ const author=document.getElementById(focusAuthor);
+ // The language link can scroll a focused summary off screen before 'click'.
+ const activeAuthor=qs('.one-author [data-person]:not([hidden])')||
+  (author?.open&&!author.hidden?author:qs('.author-record[open]:not([hidden])'));
  const row=all('.publication[id], .talk[id], .work[id],.footnotes li[id],.teaser[id],.paper-entry[id]').find(el=>{
    const rect=el.getBoundingClientRect(), y=qs('.top').getBoundingClientRect().bottom;
    return rect.width && rect.top<Math.max(140,y+80)&&rect.bottom>Math.max(24,y+30);
  });
- if(focus?.open&&!focus.closest('[hidden]'))target.hash=focus.id;
+ const closestSection=()=>{
+   const mast=qs('.top').getBoundingClientRect().bottom;
+   const sections=all('[data-position][id]').filter(el=>{
+    const r=el.getBoundingClientRect();
+    return r.top<innerHeight-16&&r.bottom>Math.max(mast+32,innerHeight*.23);
+   });
+   const distance=el=>Math.abs(el.getBoundingClientRect().top-Math.max(mast+16,0));
+   return sections.sort((a,b)=>distance(a)-distance(b))[0];
+ };
+ if(activeAuthor)target.hash=activeAuthor.id;
+ else if(focus?.open&&!focus.closest('[hidden]'))target.hash=focus.id;
  else if(dest?.matches('details.cite:not([open])'))target.hash=dest.closest('article').id;
  else if(dest?.closest('[hidden]'))target.hash='';
  else if(dest?.matches('.prose p[id],.footnotes li[id],sup.fn[id]')&&dest.getBoundingClientRect().top>qs('.top').getBoundingClientRect().bottom&&dest.getBoundingClientRect().bottom<innerHeight)target.hash=dest.id;
  else if(qs('.essay')&&scrollY>90){
   const mark=readingTarget();
   if(mark)target.hash=mark;
+ }else if(qs('[data-position]')){
+  const rect=dest?.getBoundingClientRect();
+  if(scrollY<45)target.hash='';
+  else if(!rect||rect.bottom<60||rect.top>innerHeight){
+   const active=closestSection();
+   target.hash=active?active.id:'';
+  }
  }else if(!dest&&row&&scrollY>44)target.hash=row.id;
  alt.href=target.href;
 });
+// A direct link and the language switch both preserve the selected co-author.
+const directory=qs('[data-directory]');
+if(directory){
+ const picker=qs('#person-filter',directory);
+ const people=all('[data-person]',directory);
+ const choose=selected=>{
+  picker.value=selected?.dataset.person||'';
+  for(const item of people){
+   item.hidden=Boolean(selected)&&selected!==item;
+   if(selected||directory.classList.contains('one-author'))item.open=selected===item;
+  }
+  directory.classList.toggle('one-author',Boolean(selected));
+ };
+ const fromHash=()=>choose(people.find(person=>person.id===location.hash.slice(1)));
+ const setChoice=()=>{
+  const chosen=people.find(p=>p.dataset.person===picker.value);
+  choose(chosen);
+  const target=new URL(location.href);
+  target.hash=chosen?.id||'coauthors';
+  history.replaceState(null,'',target);
+  preservePlace();
+ };
+ qs('[data-picker]',directory).hidden=false;
+ picker.addEventListener('change',setChoice);
+ window.addEventListener('hashchange',fromHash);
+ window.addEventListener('pageshow',fromHash);
+ fromHash();
+}
 window.addEventListener('hashchange',anchor);
 anchor();

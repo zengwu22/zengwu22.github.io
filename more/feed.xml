@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
- <id>https://zengwu.cc/more/</id><title>曾武博士 · 研究札记</title>
- <link rel="self" href="https://zengwu.cc/more/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/"/>
+ <id>https://zengwu.cc/more/</id><title>曾武博士 · 文章</title>
+ <link rel="self" href="https://zengwu.cc/more/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/notes.html"/>
  <updated>2026-12-29T00:00:00+08:00</updated>
  <author><name>曾武博士</name><uri>https://zengwu.cc/more/about.html</uri></author>
  <entry>

@@ -1,6 +1,6 @@
 /* Wu Zeng · academic pages. All styles are local to /more/. */
-@font-face{font-family:Academic;src:url("academic-400.woff2?v=647296ee8f70") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
-@font-face{font-family:Academic;src:url("academic-600.woff2?v=ccda7e71e3e3") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-400.woff2?v=39d80f960f93") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-600.woff2?v=7916bf5cf440") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
 :root{
  --ink:#162637;--text:#2b3a47;--soft:#526375;--accent:#703555;--link:#21516e;
  --muted:#627180;--line:#d7dde1;--firm:#89959d;--paper:#fff;--pale:#f5f7f8;

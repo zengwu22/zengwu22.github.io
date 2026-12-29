@@ -13,26 +13,27 @@
 <link rel="canonical" href="https://zengwu.cc/more/note-device.html">
 <link rel="alternate" hreflang="zh-CN" href="https://zengwu.cc/more/note-device.html">
 <link rel="alternate" hreflang="en" href="https://zengwu.cc/more/en/note-device.html">
-<link rel="alternate" type="application/atom+xml" title="曾武博士 · 札记" href="feed.xml">
+<link rel="alternate" type="application/atom+xml" title="曾武博士 · 文章" href="feed.xml">
 <meta property="og:title" content="芯片如何驱动，系统如何集成 · 曾武博士">
 <meta property="og:description" content="手指能驱动芯片，还需要仪器吗？">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://zengwu.cc/more/note-device.html">
 <meta property="og:image" content="https://zengwu.cc/more/assets/profile.png">
-<link rel="stylesheet" href="assets/site.css?v=4d156aa6e271">
-<script defer src="assets/reader.js?v=4d156aa6e271"></script>
+<link rel="stylesheet" href="assets/site.css?v=80fe825c6708">
+<link rel="stylesheet" href="assets/academic.css?v=80fe825c6708">
+<script defer src="assets/reader.js?v=80fe825c6708"></script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"芯片如何驱动，系统如何集成 · 曾武博士","url":"https://zengwu.cc/more/note-device.html","description":"手指能驱动芯片，还需要仪器吗？","inLanguage":"zh-CN","author":{"@type":"Person","name":"曾武","alternateName":"Wu Zeng","honorificSuffix":"PhD","url":"https://zengwu.cc/more/about.html","image":"https://zengwu.cc/more/assets/profile.png","sameAs":["https://orcid.org/0009-0006-3625-1698","https://scholar.google.com/citations?user=HeddSzEAAAAJ"]},"headline":"芯片如何驱动，系统如何集成","datePublished":"2026-12-27","dateModified":"2026-12-28","citation":["https://doi.org/10.1021/acs.analchem.5c01644","https://doi.org/10.1002/advs.202406076","https://doi.org/10.1039/d4lc00770k"]}</script>
 </head>
 <body class="pg-essay">
 <a class="skip" href="#main">跳至正文</a>
 <header class="top" id="top"><div class="wrap topline">
- <a id="name" href="index.html" class="wordmark" aria-label="曾武博士"><span class="signature">曾武博士</span></a>
- <nav aria-label="主导航"><a href="index.html">首页</a><a href="notes.html" aria-current="true">札记</a><a href="research.html">研究</a><a href="publications.html">论文</a><a href="talks.html">学术交流</a><a href="about.html">关于</a></nav>
+ <a id="name" href="index.html" class="wordmark" title="首页" aria-label="曾武博士"><span class="signature">曾武博士</span></a>
+ <nav aria-label="主导航"><a href="index.html">首页</a><a href="research.html">研究</a><a href="publications.html">论文</a><a href="collaborations.html">合作</a><a href="talks.html">学术交流</a><a href="about.html">关于</a></nav>
  <a class="switch" href="en/note-device.html" lang="en" hreflang="en" data-alternate>English</a>
  </div></header>
 <main class="wrap" tabindex="-1" id="main"><article class="essay">
- <header><div class="category"><a href="notes.html">全部札记</a><span class="divi">/</span>仪器设计<span class="divi">/</span><time datetime="2026-12-27">2026年12月27日</time><span class="revised">修订于 <time datetime="2026-12-28">2026年12月28日</time></span></div>
+ <header><div class="category"><a href="notes.html">全部文章</a><span class="divi">/</span>仪器设计<span class="divi">/</span><time datetime="2026-12-27">2026年12月27日</time><span class="revised">修订于 <time datetime="2026-12-28">2026年12月28日</time></span></div>
  <h1>芯片如何驱动，系统如何集成</h1>
  <p class="standfirst">手指能驱动芯片，还需要仪器吗？</p></header>
  <div class="prose"><section id="s-actuation"><h2><a class="part-link" href="#s-actuation">从一次按压说起</a></h2><p id="s-actuation-p1">看一张微流控芯片的照片，通常能看清流道和腔室。可把照片的边界往外移一点，就会多出一只手，或是一台仪器。</p><p id="s-actuation-p2">在我们发表于《Analytical Chemistry》的论文里，“手压驱动”说的是这只手的作用。操作者提供驱动力。仅凭这一点，还无法判断整套检测对其他设备的依赖程度。<sup class="fn" id="mention-1"><a aria-label="参考文献 1" href="#ref-1">[1]</a></sup></p></section><section id="s-coupling"><h2><a class="part-link" href="#s-coupling">卡盒与仪器的分界</a></h2><p id="s-coupling-p1">我们在另一篇论文里讨论了卡盒与仪器之间的模块化接口。<sup class="fn" id="mention-2"><a aria-label="参考文献 2" href="#ref-2">[2]</a></sup> 更换卡盒的那一刻，这条分界线最容易看清。哪些部件随卡盒一起更换，哪些留在仪器里？</p></section><section id="s-integration"><h2><a class="part-link" href="#s-integration">怎样读“全集成”</a></h2><p id="s-integration-p1">在《Lab on a Chip》那篇论文的标题里，“fully integrated”修饰的是“microfluidic cartridge”。<sup class="fn" id="mention-3"><a aria-label="参考文献 3" href="#ref-3">[3]</a></sup> 读到“全集成”，不妨把它后面的名词也读出来。卡盒集成了哪些功能，仪器和操作者还各自承担哪些工作？</p><p id="s-integration-p2">把这三篇论文并排来看，手压驱动和依赖仪器完全可以同时成立。前者只回答了下面第一个问题。</p></section></div>
@@ -46,9 +47,11 @@
   <h2 id="more-reading">延伸阅读</h2>
   <ul><li><span>仪器与测量</span><a href="note-agreement.html">两支温度计的分歧<span class="goto" aria-hidden="true">→</span></a></li><li><span>环境监测</span><a href="note-context.html">一份空气样本代表多大的空间？<span class="goto" aria-hidden="true">→</span></a></li></ul>
  </section>
- <div class="endnotes"><a href="notes.html">全部札记</a><a href="index.html">回到首页</a></div></article></main>
+ <div class="endnotes"><a href="notes.html">全部文章</a><a href="index.html">回到研究首页</a></div></article></main>
 <footer><div class="wrap">
  <span>© 2026 曾武</span>
- <div><a href="notes.html">札记目录</a><a href="feed.xml">订阅 Atom</a><a href="https://zengwu.cc/">简历首页</a><a class="backtop" href="#top">回到顶部 ↑</a></div>
+ <nav class="supplement" aria-label="其他链接">
+ <a href="notes.html" aria-current="true">文章</a>
+ <a href="feed.xml">订阅 Atom</a><a href="https://zengwu.cc/">简历首页</a><a class="backtop" href="#top">回到顶部 ↑</a></nav>
  </div></footer>
 </body></html>
