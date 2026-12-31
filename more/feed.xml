@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
  <id>https://zengwu.cc/more/</id><title>曾武博士 · 文章</title>
  <link rel="self" href="https://zengwu.cc/more/feed.xml"/><link rel="alternate" href="https://zengwu.cc/more/notes.html"/>
- <updated>2026-12-29T00:00:00+08:00</updated>
+ <updated>2027-01-01T00:00:00+08:00</updated>
  <author><name>曾武博士</name><uri>https://zengwu.cc/more/about.html</uri></author>
  <entry>
+ <id>https://zengwu.cc/more/note-size.html</id>
+ <link rel="alternate" href="https://zengwu.cc/more/note-size.html"/>
+ <title>看照片，哪件更长？</title><category term="论文细读"/>
+ <published>2027-01-01T00:00:00+08:00</published><updated>2027-01-01T00:00:00+08:00</updated>
+ <summary>一张照片里有一只手，另一张里有一部手机。两件东西各有参照，放在一起却很难比较。</summary>
+ </entry>
+<entry>
  <id>https://zengwu.cc/more/note-model.html</id>
  <link rel="alternate" href="https://zengwu.cc/more/note-model.html"/>
  <title>船模的一秒钟</title><category term="工程随笔"/>

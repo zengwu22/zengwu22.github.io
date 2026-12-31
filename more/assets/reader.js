@@ -13,6 +13,7 @@ function preservePlace(){
  target.hash=location.hash;
  if(choice!=='all')target.searchParams.set('show',choice);
  if(searchString)target.searchParams.set('q',searchString);
+ if(inventory?.classList.contains('plate-mode'))target.searchParams.set('layout','gallery');
  alt.href=target.href;
 }
 function notice(text){
@@ -159,6 +160,7 @@ if(inventory){
      for(const a of all('[data-jump]',jumps)){
        const group=document.getElementById(a.dataset.jump);
        const n=all('[data-item]:not([hidden])',group).length;
+       group.dataset.results=n;
        qs('span',a).textContent=n;
        a.hidden=!n;
      }
@@ -184,6 +186,53 @@ if(inventory){
  window.addEventListener('pageshow',apply);
  apply();
 }
+// A single set of records serves both views. Filter results and direct links
+// keep working when the reader switches language or goes back to the gallery.
+if(inventory?.dataset.inventory==='papers'){
+ const controls=qs('[data-layout-controls]',inventory);
+ const toggles=all('[data-layout]',controls);
+ const local=location.protocol==='file:';
+ function applyView(gallery,changeURL=false){
+  inventory.classList.toggle('plate-mode',gallery);
+  for(const btn of toggles)btn.setAttribute('aria-pressed',String(btn.dataset.layout===(gallery?'gallery':'list')));
+  if(changeURL&&!local){
+   const u=new URL(location.href);
+   if(gallery){
+    u.searchParams.set('layout','gallery');
+    u.hash=u.hash.replace(/^#cite-/,'#paper-');
+   }else u.searchParams.delete('layout');
+   if(u.href!==location.href)history.replaceState(history.state,'',u.href);
+  }
+  preservePlace();
+ }
+ function followLocation(){
+  const u=new URL(location.href),cite=/^#cite-/.test(u.hash);
+  applyView(!cite&&u.searchParams.get('layout')==='gallery',cite);
+ }
+ for(const button of toggles)button.addEventListener('click',()=>applyView(button.dataset.layout==='gallery',true));
+ for(const a of all('[data-detail]',inventory))a.addEventListener('click',e=>{
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+  e.preventDefault();
+  const row=a.closest('[data-item]');
+  if(!local){
+   const next=new URL(location.href);
+   next.searchParams.delete('layout');
+   next.hash=row.id;
+   history.pushState(null,'',next.href);
+  }
+  applyView(false);
+  row.setAttribute('tabindex','-1');
+  row.focus({preventScroll:true});
+  row.scrollIntoView({block:'start',behavior:'instant'});
+ });
+ window.addEventListener('popstate',followLocation);
+ window.addEventListener('hashchange',followLocation);
+ window.addEventListener('pageshow',followLocation);
+ controls.hidden=false;
+ followLocation();
+}
+
+
 // File URLs are isolated in some browsers. The exact same bytes are embedded as an offline download.
 if(location.protocol==='file:')for(const a of all('a[data-file]'))a.href=a.dataset.file;
 for(const btn of all('[data-copy]')){
@@ -290,7 +339,7 @@ alt.addEventListener('click',()=>{
    return sections.sort((a,b)=>distance(a)-distance(b))[0];
  };
  if(activeAuthor)target.hash=activeAuthor.id;
- else if(focus?.open&&!focus.closest('[hidden]'))target.hash=focus.id;
+ else if(focus?.open&&focus.getClientRects().length&&!focus.closest('[hidden]'))target.hash=focus.id;
  else if(dest?.matches('details.cite:not([open])'))target.hash=dest.closest('article').id;
  else if(dest?.closest('[hidden]'))target.hash='';
  else if(dest?.matches('.prose p[id],.footnotes li[id],sup.fn[id]')&&dest.getBoundingClientRect().top>qs('.top').getBoundingClientRect().bottom&&dest.getBoundingClientRect().bottom<innerHeight)target.hash=dest.id;

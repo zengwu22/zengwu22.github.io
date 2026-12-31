@@ -1,4 +1,24 @@
 TY  - JOUR
+TI  - Bridging the Gap - Advancing Microfluidics From Laboratory to Point-of-Care
+AU  - Lin, Baobao
+AU  - Li, Zhijie
+AU  - Movendane, Yogesh
+AU  - Jin, Xingjian
+AU  - Sun, Xianyou
+AU  - Li, Bao
+AU  - Zeng, Wu
+AU  - Liu, Peng
+AU  - Lim, Chwee Teck
+JF  - IEEE Reviews in Biomedical Engineering
+PY  - 2026
+N1  - Early Access
+SP  - 1
+EP  - 20
+DO  - 10.1109/RBME.2026.3688651
+UR  - https://doi.org/10.1109/RBME.2026.3688651
+ER  -
+
+TY  - JOUR
 TI  - Ultrasensitive Nucleic Acid Testing: From Foundational Research to Clinical Translation
 AU  - Li, Bao
 AU  - Gu, Xuanyu
@@ -15,7 +35,7 @@ SP  - 40304
 EP  - 40344
 DO  - 10.1021/acsnano.5c15324
 UR  - https://doi.org/10.1021/acsnano.5c15324
-ER  - 
+ER  -
 
 TY  - JOUR
 TI  - A Finger-Actuated Microfluidic System for Point-Of-Care Detection of SARS-CoV-2 and Influenza A
@@ -34,7 +54,7 @@ SP  - 18469
 EP  - 18478
 DO  - 10.1021/acs.analchem.5c01644
 UR  - https://doi.org/10.1021/acs.analchem.5c01644
-ER  - 
+ER  -
 
 TY  - JOUR
 TI  - A fully integrated microfluidic cartridge for rapid and ultrasensitive nucleic acid detection from oropharyngeal swabs
@@ -52,7 +72,7 @@ SP  - 454
 EP  - 464
 DO  - 10.1039/d4lc00770k
 UR  - https://doi.org/10.1039/d4lc00770k
-ER  - 
+ER  -
 
 TY  - JOUR
 TI  - Needle-Plug/Piston-Based Modular Mesoscopic Design Paradigm Coupled With Microfluidic Device for Point-of-Care Pooled Testing
@@ -70,7 +90,7 @@ IS  - 42
 SP  - e2406076
 DO  - 10.1002/advs.202406076
 UR  - https://doi.org/10.1002/advs.202406076
-ER  - 
+ER  -
 
 TY  - JOUR
 TI  - Multi-scenario surveillance of respiratory viruses in aerosols with sub-single-copy spatial resolution
@@ -95,7 +115,7 @@ IS  - 1
 SP  - 8770
 DO  - 10.1038/s41467-024-53059-x
 UR  - https://doi.org/10.1038/s41467-024-53059-x
-ER  - 
+ER  -
 
 TY  - JOUR
 TI  - A fully integrated nucleic acid analysis system for multiplex detection of genetic polymorphisms related to folic acid metabolism
@@ -114,7 +134,7 @@ SP  - 1794
 EP  - 1803
 DO  - 10.1039/d2lc01169g
 UR  - https://doi.org/10.1039/d2lc01169g
-ER  - 
+ER  -
 
 TY  - JOUR
 TI  - Microalgae separation by inertia-enhanced pinched flow fractionation
@@ -136,4 +156,4 @@ SP  - 2223
 EP  - 2229
 DO  - 10.1002/elps.202000325
 UR  - https://doi.org/10.1002/elps.202000325
-ER  - 
+ER  -

@@ -1,6 +1,6 @@
 /* Wu Zeng · academic pages. All styles are local to /more/. */
-@font-face{font-family:Academic;src:url("academic-400.woff2?v=39d80f960f93") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
-@font-face{font-family:Academic;src:url("academic-600.woff2?v=7916bf5cf440") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-400.woff2?v=5365bda8ca83") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-600.woff2?v=a65dce8ac120") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
 :root{
  --ink:#162637;--text:#2b3a47;--soft:#526375;--accent:#703555;--link:#21516e;
  --muted:#627180;--line:#d7dde1;--firm:#89959d;--paper:#fff;--pale:#f5f7f8;
@@ -152,7 +152,7 @@ html:lang(en) .choices button,html:lang(en) input[type=search]{font-size:17px}
 .author strong{color:var(--ink)}
 .author sup{color:var(--accent)}
 .reference{color:var(--text)}
-.reference cite{color:var(--accent);margin-right:.18em}
+.reference cite{color:var(--accent)}
 .paper-links{position:relative;margin-top:8px;font-size:16px}
 .paper-links .external{font-size:1.08em}
 .cite{display:contents}

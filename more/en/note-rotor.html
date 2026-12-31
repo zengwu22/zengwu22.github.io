@@ -19,18 +19,19 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://zengwu.cc/more/en/note-rotor.html">
 <meta property="og:image" content="https://zengwu.cc/more/assets/profile.png">
-<link rel="stylesheet" href="../assets/site.css?v=80fe825c6708">
-<link rel="stylesheet" href="../assets/academic.css?v=80fe825c6708">
-<script defer src="../assets/reader.js?v=80fe825c6708"></script>
-<link rel="stylesheet" href="../assets/notebook.css?v=80fe825c6708">
-<script defer src="../assets/fieldwork.js?v=80fe825c6708"></script>
+<link rel="stylesheet" href="../assets/site.css?v=80a173beb627">
+<link rel="stylesheet" href="../assets/academic.css?v=80a173beb627">
+<script defer src="../assets/reader.js?v=80a173beb627"></script>
+
+<link rel="stylesheet" href="../assets/notebook.css?v=80a173beb627">
+<script defer src="../assets/fieldwork.js?v=80a173beb627"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"Eight frames, two motions · Wu Zeng, PhD","url":"https://zengwu.cc/more/en/note-rotor.html","description":"At eight frames per second, seven turns clockwise look just like one turn anticlockwise. What changes at nine frames per second?","inLanguage":"en","author":{"@type":"Person","name":"Wu Zeng","alternateName":"曾武","honorificSuffix":"PhD","url":"https://zengwu.cc/more/en/about.html","image":"https://zengwu.cc/more/assets/profile.png","sameAs":["https://orcid.org/0009-0006-3625-1698","https://scholar.google.com/citations?user=HeddSzEAAAAJ"]},"headline":"Eight frames, two motions","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://courses.physics.illinois.edu/phys525/sp2025/units/analog.pdf#page=42","https://web.cs.ucdavis.edu/~koehl/Teaching/ECS17/Chapters/Chapter1/wagon.html"]}</script>
 </head>
 <body class="pg-essay">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top"><div class="wrap topline">
  <a id="name" href="index.html" class="wordmark" title="Home" aria-label="Wu Zeng, PhD"><span class="signature">Wu Zeng, PhD</span></a>
- <nav aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html"><span class="nav-full">Publications</span><span class="nav-short">Papers</span></a><a href="collaborations.html">Collaborations</a><a href="talks.html">Talks</a><a href="about.html">About</a></nav>
+ <nav aria-label="Main"><a href="index.html">Home</a><a href="research.html">Research</a><a href="publications.html"><span class="nav-full">Publications</span><span class="nav-short">Papers</span></a><a href="news.html">News</a><a href="collaborations.html"><span class="nav-long">Collaborations</span><span class="nav-brief">People</span></a><a href="talks.html">Talks</a><a href="about.html">About</a></nav>
  <a class="switch" href="../note-rotor.html" lang="zh-CN" hreflang="zh-CN" data-alternate>中文</a>
  </div></header>
 <main class="wrap" tabindex="-1" id="main"><article class="essay">
@@ -45,9 +46,9 @@
    <div class="scale-note">Frames are numbered starting at zero.</div>
    <div class="wheel-pick" hidden data-js role="group" aria-label="View at"><button type="button" aria-pressed="true" data-value="0" data-set="mid">At exposure</button><button type="button" aria-pressed="false" data-value="0.5" data-set="mid">Between frames</button></div>
    <div class="wheel-caption" aria-live="polite"><span data-text="wheel">The marks coincide in every exposure.</span></div></figure></section><section id="s-aliasing"><h2><a class="part-link" href="#s-aliasing">A whole turn between frames</a></h2><p id="s-aliasing-p1">At eight frames per second the exposures are an eighth of a second apart. A travels 315° clockwise while B goes 45° the other way. They differ by precisely 360°. At the next exposure both marks point to half past ten.</p><p id="s-aliasing-p2">Take clockwise as positive. At sample n the two discs have travelled 7n/8 and −n/8 turns. Their difference is the integer n. Another thousand frames taken at this rate would still agree. The camera keeps the angle and loses the complete turns. This is temporal aliasing. <sup class="fn" id="mention-1"><a aria-label="Reference 1" href="#ref-1">[1]</a></sup></p></section><section id="s-frames"><h2><a class="part-link" href="#s-frames">Move the next exposure forward</a></h2><p id="s-frames-p1">At nine frames per second the first picture is still taken at time zero. In the second, A is at 280° clockwise and B at 320°, a gap of 40°. At one second both are back at twelve o’clock. Looking only at the endpoints would still miss the disagreement.</p><p id="s-frames-p2">That separates the two speeds we proposed. Inferring an unknown speed takes another assumption. If we use the shorter arc between consecutive marks to infer direction, the disc must turn less than half a revolution per frame. At exactly half a turn the two arcs are equally short. <sup class="fn" id="mention-2"><a aria-label="Reference 2" href="#ref-2">[2]</a></sup></p></section></div>
- 
- 
- 
+
+
+
  <section id="references" class="footnotes"><h2>Sources</h2><ol><li id="ref-1"><span class="refmark"><a href="#mention-1" aria-label="Back to citation 1">[1]</a></span><div><a href="https://courses.physics.illinois.edu/phys525/sp2025/units/analog.pdf#page=42">University of Illinois Urbana-Champaign · Physics 525, Wheel and Strobe Light, p. 42 onward<svg aria-hidden="true" class="external" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M2.1 9.9 9.7 2.3M2.8 2.25h6.95V9.2"/></svg></a></div></li><li id="ref-2"><span class="refmark"><a href="#mention-2" aria-label="Back to citation 2">[2]</a></span><div><a href="https://web.cs.ucdavis.edu/~koehl/Teaching/ECS17/Chapters/Chapter1/wagon.html">UC Davis · The wagon-wheel effect<svg aria-hidden="true" class="external" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M2.1 9.9 9.7 2.3M2.8 2.25h6.95V9.2"/></svg></a></div></li></ol></section>
  <section class="continue" aria-labelledby="more-reading">
   <h2 id="more-reading">Further reading</h2>
@@ -55,9 +56,10 @@
  </section>
  <div class="endnotes"><a href="notes.html">All writing</a><a href="index.html">Research home</a></div></article></main>
 <footer><div class="wrap">
- <span>© 2026 Wu Zeng</span>
+ <span>© 2027 Wu Zeng</span>
  <nav class="supplement" aria-label="Additional links">
  <a href="notes.html" aria-current="true">Writing</a>
  <a href="feed.xml">Atom feed</a><a href="https://zengwu.cc/About/">Full CV</a><a class="backtop" href="#top">Top ↑</a></nav>
  </div></footer>
+
 </body></html>

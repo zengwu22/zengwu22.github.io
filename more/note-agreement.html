@@ -19,18 +19,19 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://zengwu.cc/more/note-agreement.html">
 <meta property="og:image" content="https://zengwu.cc/more/assets/profile.png">
-<link rel="stylesheet" href="assets/site.css?v=80fe825c6708">
-<link rel="stylesheet" href="assets/academic.css?v=80fe825c6708">
-<script defer src="assets/reader.js?v=80fe825c6708"></script>
-<link rel="stylesheet" href="assets/notebook.css?v=80fe825c6708">
-<script defer src="assets/fieldwork.js?v=80fe825c6708"></script>
+<link rel="stylesheet" href="assets/site.css?v=80a173beb627">
+<link rel="stylesheet" href="assets/academic.css?v=80a173beb627">
+<script defer src="assets/reader.js?v=80a173beb627"></script>
+
+<link rel="stylesheet" href="assets/notebook.css?v=80a173beb627">
+<script defer src="assets/fieldwork.js?v=80a173beb627"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"两支温度计的分歧 · 曾武博士","url":"https://zengwu.cc/more/note-agreement.html","description":"把 B 表的模拟读数全都调高 2 °C，相关系数仍是 0.9999。只凭这个数，能放心换表吗？","inLanguage":"zh-CN","author":{"@type":"Person","name":"曾武","alternateName":"Wu Zeng","honorificSuffix":"PhD","url":"https://zengwu.cc/more/about.html","image":"https://zengwu.cc/more/assets/profile.png","sameAs":["https://orcid.org/0009-0006-3625-1698","https://scholar.google.com/citations?user=HeddSzEAAAAJ"]},"headline":"两支温度计的分歧","datePublished":"2026-12-28","dateModified":"2026-12-28","citation":["https://pubmed.ncbi.nlm.nih.gov/2868172/","https://pubmed.ncbi.nlm.nih.gov/10501650/"]}</script>
 </head>
 <body class="pg-essay">
 <a class="skip" href="#main">跳至正文</a>
 <header class="top" id="top"><div class="wrap topline">
  <a id="name" href="index.html" class="wordmark" title="首页" aria-label="曾武博士"><span class="signature">曾武博士</span></a>
- <nav aria-label="主导航"><a href="index.html">首页</a><a href="research.html">研究</a><a href="publications.html">论文</a><a href="collaborations.html">合作</a><a href="talks.html">学术交流</a><a href="about.html">关于</a></nav>
+ <nav aria-label="主导航"><a href="index.html">首页</a><a href="research.html">研究</a><a href="publications.html">论文</a><a href="news.html">动态</a><a href="collaborations.html">合作</a><a href="talks.html"><span class="nav-long">学术交流</span><span class="nav-brief">交流</span></a><a href="about.html">关于</a></nav>
  <a class="switch" href="en/note-agreement.html" lang="en" hreflang="en" data-alternate>English</a>
  </div></header>
 <main class="wrap" tabindex="-1" id="main"><article class="essay">
@@ -52,9 +53,9 @@
    <div class="plot-gloss">灰线为 A = B 或差值为零。第二张图的浅色带表示 ±0.5 °C 的容许范围，棕色实线为差值均值，虚线为估计的一致性界限。</div>
    <div class="readings"><div>一致性界限 <b><span data-text="low">+1.63</span> 至 <span data-text="high">+2.37</span> °C</b></div><div>落在容许范围内 <b><span data-text="ok">0</span> / 20</b></div></div>
    <a class="save-csv" data-bias-file download="thermometers-simulated.csv" href="data:text/csv;charset=utf-8,synthetic_pair%2CA_C%2CB_C%2Cmean_C%2CB_minus_A_C%0D%0A1%2C10.0%2C11.8%2C10.90%2C1.8%0D%0A2%2C12.0%2C14.1%2C13.05%2C2.1%0D%0A3%2C14.0%2C16.0%2C15.00%2C2.0%0D%0A4%2C16.0%2C18.2%2C17.10%2C2.2%0D%0A5%2C18.0%2C19.9%2C18.95%2C1.9%0D%0A6%2C20.0%2C22.3%2C21.15%2C2.3%0D%0A7%2C22.0%2C23.8%2C22.90%2C1.8%0D%0A8%2C24.0%2C26.1%2C25.05%2C2.1%0D%0A9%2C26.0%2C27.9%2C26.95%2C1.9%0D%0A10%2C28.0%2C30.2%2C29.10%2C2.2%0D%0A11%2C30.0%2C31.9%2C30.95%2C1.9%0D%0A12%2C32.0%2C33.8%2C32.90%2C1.8%0D%0A13%2C34.0%2C36.3%2C35.15%2C2.3%0D%0A14%2C36.0%2C38.1%2C37.05%2C2.1%0D%0A15%2C38.0%2C39.7%2C38.85%2C1.7%0D%0A16%2C40.0%2C42.2%2C41.10%2C2.2%0D%0A17%2C42.0%2C44.0%2C43.00%2C2.0%0D%0A18%2C44.0%2C45.7%2C44.85%2C1.7%0D%0A19%2C46.0%2C48.1%2C47.05%2C2.1%0D%0A20%2C48.0%2C49.9%2C48.95%2C1.9%0D%0A">下载当前模拟读数 (CSV) ↓</a></figure></section><section id="s-correlation"><h2><a class="part-link" href="#s-correlation">为什么 r 一动不动</a></h2><p id="s-correlation-p1">算皮尔逊相关系数时，每个读数都要先减去自己那一列的均值。给 B 列每个数加 2，均值也加 2。做完减法，这 2 °C 就消失了。</p><p id="s-correlation-p2">可把 B 表装回仪器，显示屏上多出的两度还在。第一张图里，点列一直很直。那条代表 A = B 的对角线，才是换表时值得留意的参照。<sup class="fn" id="mention-1"><a aria-label="参考文献 1" href="#ref-1">[1]</a></sup></p></section><section id="s-limits"><h2><a class="part-link" href="#s-limits">先定容许范围，再看差值</a></h2><p id="s-limits-p1">在第二张图上，每一对读数只占一个点。横坐标取两数的平均值，纵坐标取 B 减 A。在默认的 +2 °C 下，差值均值为 +2.00 °C，样本标准差约为 0.19 °C。按均值加减 1.96 倍样本标准差估算，一致性界限约为 +1.63 到 +2.37 °C。<sup class="fn" id="mention-2"><a aria-label="参考文献 2" href="#ref-2">[2]</a></sup></p><p id="s-limits-p2">假设这块铝板的记录允许两表相差 0.5 °C。按这个事先给定的条件，默认设置下的二十对读数没有一对合格。把偏移调回零，二十对都在范围内。两次计算得到的 r 完全相同。</p><p id="s-limits-p3">从下载的表里只挑出一行也能看出差别。A 表读 10.0 °C 时，默认状态下 B 表读 11.8 °C。把偏移量调回零，B 表读 9.8 °C。第一对读数跨过了容许线，相关系数的小数点后却连一位都没变。</p><p id="s-limits-p4">这里的 ±0.5 °C 是给例题定的要求。真实比较中还要看差值是否随温度系统性变化、离散程度是否稳定、差值分布是否近似正态、观测是否独立。只有二十对数，估计出的界限本身也有不确定性。至于哪支表更接近真实温度，单凭这两列读数仍然无从判断。</p></section></div>
- 
- 
- 
+
+
+
  <section id="references" class="footnotes"><h2>出处与资料</h2><ol><li id="ref-1"><span class="refmark"><a href="#mention-1" aria-label="返回标注 1">[1]</a></span><div><a href="https://pubmed.ncbi.nlm.nih.gov/2868172/">Bland &amp; Altman，1986 · 测量方法的一致性分析，The Lancet<svg aria-hidden="true" class="external" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M2.1 9.9 9.7 2.3M2.8 2.25h6.95V9.2"/></svg></a></div></li><li id="ref-2"><span class="refmark"><a href="#mention-2" aria-label="返回标注 2">[2]</a></span><div><a href="https://pubmed.ncbi.nlm.nih.gov/10501650/">Bland &amp; Altman，1999 · 方法比较中的一致性，Statistical Methods in Medical Research<svg aria-hidden="true" class="external" viewBox="0 0 12 12"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M2.1 9.9 9.7 2.3M2.8 2.25h6.95V9.2"/></svg></a></div></li></ol></section>
  <section class="continue" aria-labelledby="more-reading">
   <h2 id="more-reading">延伸阅读</h2>
@@ -62,9 +63,10 @@
  </section>
  <div class="endnotes"><a href="notes.html">全部文章</a><a href="index.html">回到研究首页</a></div></article></main>
 <footer><div class="wrap">
- <span>© 2026 曾武</span>
+ <span>© 2027 曾武</span>
  <nav class="supplement" aria-label="其他链接">
  <a href="notes.html" aria-current="true">文章</a>
  <a href="feed.xml">订阅 Atom</a><a href="https://zengwu.cc/">简历首页</a><a class="backtop" href="#top">回到顶部 ↑</a></nav>
  </div></footer>
+
 </body></html>
