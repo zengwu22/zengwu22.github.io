@@ -292,8 +292,69 @@
          t(`放慢 ${r} 倍，${shown(film)} s × ${r} = 10 s。`,` At 1/${r} speed, ${shown(film)} s × ${r} = 10 s.`);
  }
 
+ // Radial distances are measured from the outer face of the kerb, in metres.
+ // In the counterfactual, the same nominal lanes are run down their centres.
+ function laneModel(centre){
+  const width=1.22;
+  const offsets=centre?[width/2,width/2,width/2]:[.30,.20,.20];
+  const marks=offsets.map((d,i)=>i*width+d);
+  const gaps=marks.slice(1).map((d,i)=>d-marks[i]);
+  const added=gaps.map(d=>2*Math.PI*d);
+  return {width,marks,gaps,added};
+ }
+ function laneReading(centre){
+  const {added}=laneModel(centre);
+  const [first,next]=added.map(x=>x.toFixed(2));
+  return centre?t('沿每道中线跑，两次都多跑 '+first+' 米。','On the centre lines, both moves add '+first+' m to a lap.'):
+   t('从第一道到第二道多跑 '+first+' 米，从第二道到第三道多跑 '+next+' 米。','Moving from lane 1 to 2 adds '+first+' m to a lap. From lane 2 to 3, it adds '+next+' m.');
+ }
+ function laneDiagram(centre,w){
+  const {width,marks,gaps}=laneModel(centre);
+  const edge=13, unit=(w-2*edge)/(3*width),x=v=>edge+v*unit;
+  const label=centre?t('各道中线','Lane centres'):t('规定测量线','Measurement lines');
+  const annotations=marks.map((val,i)=>t('第'+(i+1)+'道','Lane '+(i+1))+' '+val.toFixed(2)+' m').join(', ');
+  let svg='';
+  for(let i=0;i<3;i++){
+   const start=x(width*i),end=x(width*(i+1));
+   svg+=`<rect x="${round(start)}" y="60" width="${round(end-start)}" height="62" class="lane-band b${i}"/>`+
+     print((start+end)/2,19,t('第'+['一','二','三'][i]+'道','Lane '+(i+1)),'middle','axis strong')+
+     print((start+end)/2,43,marks[i].toFixed(2)+' m','middle','lane-distance');
+  }
+  for(let i=0;i<=3;i++)svg+=guide(x(i*width),60,x(i*width),122,i?'lane-line':'kerb');
+  const dots=marks.map(m=>x(m));
+  const y=141;
+  for(let i=0;i<2;i++){
+   const a=dots[i],b=dots[i+1],mid=(a+b)/2;
+   svg+=guide(a,y,b,y,'span-line')+print(mid,165,gaps[i].toFixed(2)+' m','middle','axis strong');
+  }
+  dots.forEach(v=>{
+   svg+=guide(v,61,v,121,'measure-line')+
+     guide(v,122,v,y+6,'span-tick')+dot(v,121,3.9,'track-dot');
+  });
+  return vector(w,174,label+'. '+annotations+'. '+laneReading(centre),svg);
+ }
+ function lapOffsets(centre){
+  const {added}=laneModel(centre);
+  return added.map((v,i)=>`<div><span>${t(i?'第二道至第三道':'第一道至第二道',i?'Lane 2 to 3':'Lane 1 to 2')}</span><strong>+${v.toFixed(2)} m</strong></div>`).join('');
+ }
+ function lanesView(){
+  const heading=t('同一圈的两种跑法','Two ways to run a lap');
+  return frame('lanes',heading,`
+   <div class="lane-controls">
+    <div class="choice-set" hidden data-js role="group" aria-label="${t('选择跑线','Choose a path')}">
+     <button type="button" data-set="centre" data-value="0" aria-pressed="true">${t('规定测量线','Measurement lines')}</button>
+     <button type="button" data-set="centre" data-value="1" aria-pressed="false">${t('各道中线','Lane centres')}</button>
+    </div>
+   </div>
+   <div class="lane-key">${t('从左侧突沿向外量，虚线标出跑线。','Distances from the kerb on the left. Dashed lines mark each path.')}</div>
+   <div data-result="cross-track">${laneDiagram(false,484)}</div>
+   <div class="lane-readings" data-result="extra" aria-hidden="true">${lapOffsets(false)}</div>
+   <span class="visually-hidden" aria-live="polite" aria-atomic="true" data-text="lane-summary">${laneReading(false)}</span>
+   <figcaption>${t('两条跑线之间的径向距离乘以 2π，就是每圈多跑的路程。这里采用标准尺寸，未实测紫荆操场。','Multiply the gap between paths along a radius by 2π to get the extra distance per lap. I used standard dimensions for this calculation, without measuring the track at Zijing.')}</figcaption>`);
+ }
+
  function staticView(id,compact=false){
-  const handlers={vessel:()=>shipView(compact),dawn:()=>morning(compact),dawncounts:sunCounts,bias:biasView,rotor:rotorView,paper:paperView};
+  const handlers={lanes:lanesView,vessel:()=>shipView(compact),dawn:()=>morning(compact),dawncounts:sunCounts,bias:biasView,rotor:rotorView,paper:paperView};
   if(!Object.prototype.hasOwnProperty.call(handlers,id))throw new Error('Unknown figure: '+id);
   return handlers[id]();
  }
@@ -306,6 +367,7 @@
   const slider=q('input[type="range"]');
   const state={hz:8,mid:0,scale:100,slow:0};
   const address=new URL(location.href);
+  if(id==='lanes')state.centre=Number(address.searchParams.get('path')==='centre');
   if(slider){
    const key=slider.dataset.key;
    if(address.searchParams.has(key)){
@@ -346,6 +408,9 @@
     }
    }
    if(id==='vessel')setShipParams(next);
+   if(id==='lanes'){
+    if(state.centre)next.searchParams.set('path','centre');else next.searchParams.delete('path');
+   }
   }
   // Only user edits change the address. Resize and initial rendering leave it alone.
   let defer;
@@ -360,6 +425,10 @@
   language?.addEventListener('click',()=>{
    const next=new URL(language.href);
    toURL(next);
+   if(id==='lanes'){
+    const r=el.getBoundingClientRect();
+    if(r.top<innerHeight*.55&&r.bottom>innerHeight*.40)next.hash=el.id;
+   }
    if(!next.hash&&window.scrollY>100){
     const r=el.getBoundingClientRect();
     if(r.top<innerHeight*.65&&r.bottom>innerHeight*.25)next.hash=el.id;
@@ -411,6 +480,13 @@
     render('panel0',pairplot(s,false,size('panel0')));
     render('panel1',pairplot(s,true,size('panel1')));
     q('[data-bias-file]').href=simulatedCSV(s);
+   } else if(id==='lanes'){
+    const centre=state.centre===1;
+    for(const btn of all('[data-set]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.value)===state.centre));
+    render('cross-track',laneDiagram(centre,size('cross-track')));
+    render('extra',lapOffsets(centre));
+    const words=laneReading(centre);
+    if(q('[data-text="lane-summary"]').textContent!==words)put('lane-summary',words);
    } else if(id==='rotor'){
     const {hz,mid}=state;
     for(const btn of all('[data-set]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.value)===state[btn.dataset.set]));
@@ -470,7 +546,7 @@
   }
   for(const node of all('[data-js]'))node.hidden=false;
   draw();
-  if(['dawn','bias','rotor','vessel'].includes(id)){
+  if(['dawn','bias','rotor','vessel','lanes'].includes(id)){
    if(typeof ResizeObserver==='function'){
     const observer=new ResizeObserver(entries=>{
      const w=Math.round(entries[0].contentRect.width);
@@ -482,5 +558,5 @@
   window.addEventListener('pageshow',schedule);
  }
 
-return {staticView,mount,biasStats,totals,angle,dimensions,passage};
+return {staticView,mount,laneModel,biasStats,totals,angle,dimensions,passage};
 });

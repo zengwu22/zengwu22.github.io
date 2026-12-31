@@ -398,3 +398,36 @@ html:lang(en) .index-actions{font-size:18px}
  .cover-author .cover-face{width:55px}
 }
 @media print{.front .cover-author{margin-bottom:20px}.cover-author .cover-links{display:none}}
+
+/* Lanes. Distances are drawn proportionally in the radial direction. */
+.sheet.lanes{padding:16px 0 18px;margin-block:27px 35px}
+.lanes .choice-set{justify-content:center;column-gap:clamp(12px,3vw,32px);margin:0 0 16px}
+.lanes .choice-set button{font:400 17px/1.3 var(--display);padding-inline:5px}
+.lanes .lane-key,.lanes figcaption{font:400 15px/1.62 var(--display);color:var(--dim);text-wrap:pretty}
+html:lang(en) .lanes:is(.sheet) :is(.lane-key,figcaption){font-size:17px;line-height:1.48}
+.lanes [data-result=cross-track]{margin:16px 0}
+.lanes .b0,.lanes .b2{fill:#eaf2f2}
+.lanes .b1{fill:#f5f8f8}
+.lanes .kerb{stroke:var(--ink);stroke-width:4}
+.lanes .lane-line{stroke:var(--pencil);stroke-width:1}
+.lanes .measure-line{stroke:var(--sea);stroke-width:2.4;stroke-dasharray:5 3}
+.lanes .span-line,.lanes .span-tick{stroke:var(--pencil);stroke-width:1}
+.lanes .track-dot{fill:var(--sea)}
+.lanes .plot text.lane-distance{fill:var(--sea);font-size:16px}
+.lanes .plot text.axis.strong{font-size:16px}
+.lanes .lane-readings{display:grid;grid-template-columns:1fr 1fr;padding-block:13px 15px;border-block:1px solid var(--line);margin-bottom:14px}
+.lane-readings div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 14px;line-height:1.42;font:400 16px/1.5 var(--display);color:var(--dim)}
+.lane-readings div+div{border-left:1px solid var(--line)}
+.lane-readings strong{font:400 26px/1.2 var(--roman);color:var(--sea);white-space:nowrap}
+@media (max-width:640px){
+ .lanes .lane-readings div{flex-direction:column}
+ .lanes .choice-set{column-gap:12px}
+ .lanes .choice-set button{font-size:16px}
+}
+@media (max-width:380px){
+ .lanes .choice-set button,.lanes .lane-readings div{font-size:15px}
+ .lanes .choice-set{gap:0 9px}
+ .lanes .lane-readings strong{font-size:23px}
+ .lanes .plot text.lane-distance,.lanes .plot text.axis.strong{font-size:14px}
+}
+@media print{.sheet.lanes{margin:13pt 0;padding:8pt 0}.lanes [data-result=cross-track] .plot{max-height:46mm}}

@@ -1,8 +1,8 @@
 /* Wu Zeng · academic pages. All styles are local to /more/. */
-@font-face{font-family:Academic;src:url("academic-400.woff2?v=5365bda8ca83") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
-@font-face{font-family:Academic;src:url("academic-600.woff2?v=a65dce8ac120") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-400.woff2?v=bacb21c28df7") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:Academic;src:url("academic-600.woff2?v=c3d71836636a") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
 /* AcademicFront start */
-@font-face{font-family:AcademicFront;src:url("front-400.woff2?v=2f7fb66bffd8") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
+@font-face{font-family:AcademicFront;src:url("front-400.woff2?v=a985f29ee4a2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
 @font-face{font-family:AcademicFront;src:url("front-600.woff2?v=648d5863980e") format("woff2");font-weight:600 900;font-display:swap;unicode-range:U+3000-9FFF,U+FF01-FFEE}
 body:is(.pg-about,.pg-collaborations,.pg-index,.pg-news,.pg-publications,.pg-research,.pg-talks){--display:"Times New Roman",Times,"Liberation Serif",AcademicFront,Academic,"Songti SC","Noto Serif CJK SC",SimSun,serif}
 /* AcademicFront end */
